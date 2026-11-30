@@ -5,7 +5,7 @@
 
 > 适用范围：`verif/common/common_cell` 验证环境
 > 我的理想状态：1.可以把PCIE case跑到LTSSM training结束，然后改写test/seq， 然后只编译这个test，并且接着training之后跑。
-> 那么
+> 那么save restore功能就是支持1000ns以后跑，而dtl是为了只编译test
 
 ---
 
