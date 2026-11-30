@@ -4,6 +4,8 @@
 > 根据用户提供的 7 张 `save_restore.md` 截图提取整理。已合并截图重叠内容，恢复代码块、表格和长行；技术结论与实测输出保留原文，未在本次执行仿真或另行验证。
 
 > 适用范围：`verif/common/common_cell` 验证环境
+> 我的理想状态：1.可以把PCIE case跑到LTSSM training结束，然后改写test/seq， 然后只编译这个test，并且接着training之后跑。
+> 那么
 
 ---
 
