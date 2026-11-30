@@ -3,7 +3,7 @@
 > [!info] 来源
 > 根据用户提供的 7 张 `save_restore.md` 截图提取整理。已合并截图重叠内容，恢复代码块、表格和长行；技术结论与实测输出保留原文，未在本次执行仿真或另行验证。
 
-> 适用范围：`verif/common/common_cell` 验证环境（本文档只讲 S/R，不涉及 DTL / glitch-free）。
+> 适用范围：`verif/common/common_cell` 验证环境
 
 ---
 
