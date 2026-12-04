@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <!-- Append DV projects; reuse the DE manifest origin remote. -->
+  <project name="MISTY/dv/common" path="dv/common"
+           remote="origin" revision="refs/heads/master"
+           dest-branch="master" groups="misty-dv"/>
+  <project name="MISTY/dv/chip_top" path="dv/chip_top"
+           remote="origin" revision="refs/heads/master"
+           dest-branch="master" groups="misty-dv"/>
+  <project name="MISTY/dv/mscp" path="dv/mscp_subsys"
+           remote="origin" revision="refs/heads/master"
+           dest-branch="master" groups="misty-dv"/>
+  <project name="MISTY/dv/cpu" path="dv/cpu_subsys"
+           remote="origin" revision="refs/heads/master"
+           dest-branch="master" groups="misty-dv"/>
+  <project name="MISTY/dv/npu" path="dv/npu_subsys"
+           remote="origin" revision="refs/heads/master"
+           dest-branch="master" groups="misty-dv"/>
+  <project name="MISTY/dv/pcie" path="dv/pcie_subsys"
+           remote="origin" revision="refs/heads/master"
+           dest-branch="master" groups="misty-dv"/>
+  <project name="MISTY/dv/ls" path="dv/ls_subsys"
+           remote="origin" revision="refs/heads/master"
+           dest-branch="master" groups="misty-dv"/>
+  <project name="MISTY/dv/eth" path="dv/eth_subsys"
+           remote="origin" revision="refs/heads/master"
+           dest-branch="master" groups="misty-dv"/>
+  <project name="MISTY/dv/ufs" path="dv/ufs_subsys"
+           remote="origin" revision="refs/heads/master"
+           dest-branch="master" groups="misty-dv"/>
+  <project name="MISTY/dv/usb" path="dv/usb_subsys"
+           remote="origin" revision="refs/heads/master"
+           dest-branch="master" groups="misty-dv"/>
+  <project name="MISTY/dv/ddr" path="dv/ddr_subsys"
+           remote="origin" revision="refs/heads/master"
+           dest-branch="master" groups="misty-dv"/>
+  <project name="MISTY/dv/smmu" path="dv/smmu"
+           remote="origin" revision="refs/heads/master"
+           dest-branch="master" groups="misty-dv"/>
+  <project name="MISTY/dv/mainbus" path="dv/mainbus"
+           remote="origin" revision="refs/heads/master"
+           dest-branch="master" groups="misty-dv"/>
+  <project name="MISTY/dv/crg" path="dv/crg"
+           remote="origin" revision="refs/heads/master"
+           dest-branch="master" groups="misty-dv"/>
+</manifest>
