@@ -12,7 +12,7 @@ confidentiality: "Confidential（机密，沿用原文标识）"
 
 # 2 Zhouyi X3 NPU
 
-原文：[[Zhouyi_X3_NPU_TRM_7030001_0000_01_en.pdf#page=23|PDF 第 23-35 页]]。
+原文：[[Zhouyi_X3_NPU_TRM_7030001_0000_01_en.pdf#page=23|PDF 第 23-35 页]]。返回 [[Zhouyi X3 NPU TRM 前五章中文翻译]]。
 
 本章概述 Zhouyi X3 NPU 及其特性。
 
@@ -549,3 +549,5 @@ Zhouyi X3 NPU 以采用 Verilog HDL 编写的可综合寄存器传输级（Regis
 | r0p0 | 首次发布 |
 
 对文档有影响的功能变更也列在 **B.1 修订记录（Revisions）** 中。
+
+上一章：[[01 引言 中文翻译]]。下一章：[[03 NPU核级功能 中文翻译]]。
