@@ -1,0 +1,683 @@
+===== PDF PAGE 23 =====
+ Arm China Zhouyi X3 NPU Technical Reference Manual                                     Document ID: 7030001_0000_01_en
+                                                                                                                  Issue: 01
+                                                                                                        The Zhouyi X3 NPU
+
+2   The Zhouyi X3  NPU
+
+This chapter provides an overview of the Zhouyi X3 NPU and its features.
+
+2.1   Zhouyi X3 NPU overview
+
+The Zhouyi X3 NPU is a domain flexible and highly power efficient processor that is dedicated to
+Artificial Intelligence (AI), deep learning and various machine learning processing. It provides
+scalable performance for a wide range of end markets including AI PC, AI mobile, AI car, and
+other emerging applications.
+
+The Zhouyi X3 NPU is optimized for Generative AI (GenAI) application and has many features that
+are optimized for GenAI operations. In addition to new GenAI applications, the Zhouyi X3 NPU is
+also optimized for traditional Convolutional Neural Network (CNN) models.
+
+The Zhouyi X3 NPU adopts a unified instruction set architecture that supports various standard
+and specific granularity of operations for AI computation.
+
+The following figure shows the processor in a typical system.
+
+Figure 2-1: Example processor system
+
+
+
+
+
+
+
+
+
+
+
+
+2.2   Features
+
+The NPU introduces an extensible multi-cluster and multi -core architecture. Each core provides
+both general-purpose computing capability and AI -specific processing capability with different
+processing units.
+•     Task Execution Cell  (TEC):
+     o    Scalar Processing Unit (SPU)
+
+
+                     Copyright © 2024 Arm Technology (China) Co., Ltd. All rights reserved.
+                                                   Confidential
+                                                                                                           Page 23 of 310
+
+===== PDF PAGE 24 =====
+ Arm China Zhouyi X3 NPU Technical Reference Manual                                        Document ID: 7030001_0000_01_en
+                                                                                                                      Issue: 01
+                                                                                                            The Zhouyi X3 NPU
+
+
+     o    Vector/Tensor      Processing Engine (VPE)
+     o    Floating-point Processing Unit (FPU)
+•     AI Fixed Function   (AIFF) accelerator
+
+The SPU is mainly responsible for handling control flow instructions and integer scalar
+instructions. The VPE is mainly responsible for handling the vector and tensor instruction set. The
+FPU is mainly responsible for handling the float-point scalar and vector instructions. The AIFF is a
+highly configurable accelerator for neural network fixed functions. There is also a smart Global
+Direct Memory Access    (GDMA) to handle data movement from and to the NPU.
+
+The flexible function processor includes the following features:
+
+Multi-Cluster (MC) and Multi-Core   (MP)
+•    An NPU chip can contain multiple clusters.
+     o    For Zhouyi NPU X3-1304MP2, the number of  clusters is 1.
+•    Each cluster consists of multiple cores.
+     o    For Zhouyi NPU X3-1304MP2, t   he number of cores is 2.
+•    Each core consists of multiple Task Execution Cells  (TECs) and AI Fixed Function   accelerators
+    (AIFFs).
+     o    For Zhouyi NPU X3-1304MP2, the number of TECs per core is 4.
+     o    For Zhouyi NPU X3-1304MP2,    the number of AIFFs per core is 2.
+•    Common host interface to serve task control and scheduling.
+
+Memory hierarchy
+•    Unified memory addressing except Local Memory (LM) in each TEC.
+•    Independent L0 instruction cache per TEC and shared L1 instruction cache across multiple
+    TECs within the same core.
+•    Independent data buffer per TEC and shared L1 data cache across multiple TECs within the
+    same core.
+•    Exclusively accessed Local Memory (LM) for each TEC.
+•     Shared Memory (SM) for TECs and AIFFs within the same core.
+•    Scratchpad Global Memory (GM) for cores within the same cluster.
+•    L2 cache for caching weight data within the same cluster.
+•    All function units have direct access to external memory.
+
+TEC overall functionality
+•    A Reduced Instruction Set Computer (RISC) based Very Long Instruction Word (VLIW)
+    architecture with four instruction slots, containing both scalar and vector/tensor processing
+    instructions.
+•    4-slot 128b/2-slot 64b/1     -slot 64b variant instruction packet length
+
+
+                      Copyright © 2024 Arm Technology (China) Co., Ltd. All rights reserved.
+                                                     Confidential
+                                                                                                              Page 24 of 310
+
+===== PDF PAGE 25 =====
+ Arm China Zhouyi X3 NPU Technical Reference Manual                                           Document ID: 7030001_0000_01_en
+                                                                                                                         Issue: 01
+                                                                                                               The Zhouyi X3 NPU
+
+
+•    In-order issue pipeline
+•    Two 256-bit SIMD         data lanes
+•    Vector processing capability per TEC:
+     o    INT8: 64      Multiply-Accumulate (MAC)
+     o    INT16: 32     MAC
+     o    FP16/BF16: 64      Fused Multiply-Accumulate (FMA)
+     o    FP32:     16 FMA
+•    Independent instruction fetching in a TEC through L0 instruction cache
+•    Independent instruction fetching in multiple TECs through unified L1 instruction cache
+•    Unified DMA and AIFF command channel
+•    Unified Load Store Unit (LSU) for both scalar and vector, all memory hierarchy
+•    Register files per TEC:
+     o    32 x 32-bit scalar register (Rn, Rm, Rd, Rdn)
+     o    32 x 256-bit tensor vector register (Tn, Tm, Td, Tdn).
+     o    8 x 32-bit predication register (Pg, Pn, Pm, Pd, Pdn).
+     o    32 x 32-bit floating      -point register (Fn, Fm, Fd, Fdn)  integrated with vector register’s low
+          32-    bit.
+
+TEC general-purpose functions
+•     Scalar Processing Unit (SPU)
+     o    Support for 32-bit scalar operations
+     o    Support for control flow instructions
+•     Vector Processing Engine (VPE)
+     o    Support for signed/unsigned int8/int16/int32 vector operations
+     o    Vector engine to support merge mode predication by default
+     o    Additional copy instruction to move TEC register values to scalar registers
+     o    Support for predication vector operations
+•     Load Store Unit (LSU)
+     o    Load/Store operation access to all memory hierarchy
+     o    Support for misaligned load/store
+     o    Support for non-blocking load/store
+     o    Support for Contiguous/Stride load/store
+     o    Support for Gather-load/Scatter -store
+•     Floating-point Processing Unit (FPU)
+     o    Scalar/Vector floating-point pipeline integrated into the vector pipeline
+
+
+                      Copyright © 2024 Arm Technology (China) Co., Ltd. All rights reserved.
+                                                      Confidential
+                                                                                                                 Page 25 of 310
+
+===== PDF PAGE 26 =====
+ Arm China Zhouyi X3 NPU Technical Reference Manual                                        Document ID: 7030001_0000_01_en
+                                                                                                                     Issue: 01
+                                                                                                           The Zhouyi X3 NPU
+
+
+     o    Support for FP32/FP16/BF16 operations
+     o    Support for mix-precision operations :
+                   o    MMA related operations: qdot (FP16/BF16), acc (FP32)
+                   o    FMA related operations: mul (FP16/BF16), add (FP32)
+     o    Support for Matrix Multiply Accumulation (MMA) with 4:2 weight sparse support in
+          FP16/BF16
+•    Segment Management Unit
+     o    8-segment remapping
+     o    ASID fixed  to 0
+     o    Segment read/write privilege
+
+AI Fixed Functions
+•     Matrix-to-Tensor Processing (MTP)
+     o    Two MTPs available for independent tasks, batch tasks, or partitioned tasks
+     o    PE array structure that consists of 16*16 PEs within each MTP
+     o    Each PE supports INT8-DP8, INT16-      DP2, and FP16-DP4
+     o    Support for FP16 activations and weights
+     o    1-D  Winograd F(2,3) for int8*int8 or uint8*int8
+     o    Support for NC’HWC32 (8-bit  data)/NC’HWC16 (16-bit data) input format
+     o    Support for HWC/CHW RGB input format
+     o    Direct convolution
+     o    Fully Connected (FC)
+     o    Dilated convolution with fixed dilated factors
+     o    Bypass function
+     o    Average Pooling with wide configuration options
+     o    Deconvolution
+     o    Depthwise convolution with fixed stride
+     o    Conv3D
+     o    MatMul
+•     Intra-Tensor and Inter- Tensor Processing (ITP)
+     o    Two independent ITP cores, each with 16 data lanes
+     o    Each data lane consists of M0/M1/E/LUT/OCVT function pipeline
+     o    Each ITP core supports both integer and floating-point process
+     o    Each ITP core supports up to 2x function pipeline process (loop mode)
+     o    Intra-Tensor operation:
+
+                      Copyright © 2024 Arm Technology (China) Co., Ltd. All rights reserved.
+                                                    Confidential
+                                                                                                             Page 26 of 310
+
+===== PDF PAGE 27 =====
+ Arm China Zhouyi X3 NPU Technical Reference Manual                                        Document ID: 7030001_0000_01_en
+                                                                                                                     Issue: 01
+                                                                                                           The Zhouyi X3 NPU
+
+
+                   o    Batch Normalization
+                   o    Bias Addition and Subtraction
+                   o    Elementwise Addition and Subtraction
+                   o    ReLU/PReLU/Leaky ReLU
+                   o    Programmable LUT function (Non-Linear Function)
+                   o    Max/Sum reduction in the surface/channel dimension
+                   o    SFU operations (DIV/RCP/SQRT/RSQRT) after reduction
+                   o    Nearest/Bilinear Interpolation
+     o    Inter-Tensor operation:
+                   o    Input tensor merging with addition
+                   o    Input tensor concatenation
+•     Planar-to-Tenor Processing (PTP)
+     o    Max/Min/Average Pooling
+     o    ROI pooling
+     o    Depth reduction pooling
+•     Unified Buffer (UnB)
+     o    Support for consumer prefetch, read, and write
+     o    Support for ITP per-data/per-surface  auto-prefetch
+     o    Direct request to external memory
+     o    Dedicated uDMA to support prefetch or direct write-out for context switch
+•     Write Buffer (WrB)
+     o    Two   write result collections
+     o    Dedicated wDMA for output activation output
+     o    Data format transformation
+•    Segment Management Unit on AIFF requests
+     o    8-segment remapping
+     o    ASIDs remapping
+     o    Segment read/write privilege
+•    Decompression
+     o    Weight Sparse Inflight Decompression
+
+DMA
+•    2D/3D data movement
+•    Immediate movement
+•    Direct data movement
+
+                      Copyright © 2024 Arm Technology (China) Co., Ltd. All rights reserved.
+                                                    Confidential
+                                                                                                              Page 27 of 310
+
+===== PDF PAGE 28 =====
+ Arm China Zhouyi X3 NPU Technical Reference Manual                                     Document ID: 7030001_0000_01_en
+                                                                                                                 Issue: 01
+                                                                                                       The Zhouyi X3 NPU
+
+
+•    Various NN data format transformation:
+     o    NCHW <-> NHWC
+     o    NHWC <-> NC’HWC32
+     o    NHWC <-> NC’HWC16
+•    2D shape transpose under data formats:
+     o    NC’HWC32
+     o    NC’HWC16
+     o    NCHW
+•    Data upsampling
+•    Segment Management Unit on DMA requests
+     o    8-segment remapping
+     o    ASIDs remapping
+     o    Segment read/write privilege
+
+Synchronization
+•    Task synchronization across cores/clusters
+•    Cross-TEC synchronization within the same core
+•    TEC sync flag synchronization
+•    TEC internal pipeline synchronization
+
+TrustZone
+•    Support for TrustZone Secure and Non-secure configuration
+
+Power aware
+•    Q-C hannel power interface protocol
+•    NPU top, cluster-level, and  core-level power domain s, no register/memory retention
+
+Debug and other features
+•    Debug function
+•    Support for NPU IP soft reset
+
+2.3   Configuration
+
+The NPU has variant configuration versions that you can choose to match your functional
+requirements. This document only describes the X3-1304MP2 configuration.
+
+The following table shows the detailed NPU configuration.
+
+
+
+                     Copyright © 2024 Arm Technology (China) Co., Ltd. All rights reserved.
+                                                   Confidential
+                                                                                                          Page 28 of 310
+
+===== PDF PAGE 29 =====
+                   Arm China Zhouyi X3 NPU Technical Reference Manual                                                                                Document ID: 7030001_0000_01_en
+                                                                                                                                                                                           Issue: 01
+                                                                                                                                                                             The Zhouyi X3 NPU
+
+
+Table 2-1: NPU configuration
+
+ Configuration                                   Item                                                                                             X3-1304MP 2
+ Multi-Cluster/                                  Number of clusters                                                                         1
+ Multi-Core                                      Number of cores per cluster                                                          2
+                                                 Number of command pools                                                            1
+ TPC                                              Number of TECs per core                                                              4
+                                                 Number of AIFFs per core                                                              2
+ Memory                                       LSRAM size (each TEC)                                                                  32KB
+                                                 L1 I-Cache size (each core)                                                              64KB
+                                                 L1 D-Cache size (each core)                                                           64KB
+                                                 Shared memory size (each core)                                                      128KB
+                                                 L2 cache size (each cluster)                                                             512KB
+                                                 Global memory size (each cluster)                                                    8MB (4 slices )
+ AIFF                                                 MAC number                                                                                  4096
+                                                 Weight decompression function                                                      Supported
+                                                 UnB size                                                                                         256KB
+                                                 MTP ACT RAM                                                                               64KB
+                                                 MTP weight RAM                                                                           50KB
+ GDMA                                         Number of channels                                                                       5
+ AXI master interface 1                 Bus data width                                                                                512-bit
+ AXI master interface 2                 Bus data width                                                                                512-bit
+ AXI master interface 3                 Bus data width                                                                                512-bit
+ AXI master interface 4                 Bus data width                                                                                512-bit
+ Host interface                             Protocol                                                                                          AHB5
+
+                  2.4   Components
+
+                  2.4.1 Zhouyi X3 NPU  hierarchy
+
+                  The Zhouyi X3 NPU can be configured as a single core, multiple cores, or multiple clusters. By
+                  default, it includes all hierarchy levels and may simplify some levels to match the configuration.
+
+                  The following figure shows the overall hierarchy of the Zhouyi X3 NPU.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                  Copyright © 2024 Arm Technology (China) Co., Ltd. All rights reserved.
+                                                                                              Confidential
+                                                                                                                                                                                Page 29 of 310
+
+===== PDF PAGE 30 =====
+ Arm China Zhouyi X3 NPU Technical Reference Manual                                        Document ID: 7030001_0000_01_en
+                                                                                                                      Issue: 01
+                                                                                                            The Zhouyi X3 NPU
+
+
+Figure 2-2: NPU hierarchy
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+2.4.2 Top-level components
+
+Task Scheduling Manager
+The Task Scheduling Manager (TSM) works as a host task interface to the NPU data processing
+unit. The TSM is responsible for initializing and scheduling tasks to the NPU core data processing
+unit.
+
+NPU cluster
+The NPU cluster includes all data processing units for different tasks. Each cluster may include
+multiple NPU cores for different host tasks execution in parallel. All tasks under the same cluster
+need to share the same context over the same running time.
+
+Debug
+The debug interface is for debug functions to connect to each core from the external debug
+channel.
+
+                      Copyright © 2024 Arm Technology (China) Co., Ltd. All rights reserved.
+                                                     Confidential
+                                                                                                              Page 30 of 310
+
+===== PDF PAGE 31 =====
+ Arm China Zhouyi X3 NPU Technical Reference Manual                                    Document ID: 7030001_0000_01_en
+                                                                                                                 Issue: 01
+                                                                                                       The Zhouyi X3 NPU
+
+2.4.3 Inside an NPU Cluster
+
+NPU core
+The NPU consists of processing units for allocated host task execution. All NPU cores share
+global contexts including global memory and cluster Memory Mapping Register (MMR) space. Each
+core has dedicated shared memory for internal sharing.
+
+Global Memory
+Global Memory (GM) works as scratchpad memory for all NPU cores inside a cluster. GM has the
+remapping function so that it can remap into the host pre-set address region.
+
+GM can work as many pages which are dynamically allocated by the TSM.
+
+GM has synchronization functions, which can synchronize data from external memory to GM
+buffer.
+
+GDMA is used to synchronize data from GM buffer to external memory.
+
+L2 cache
+L2 cache is a distributed read-only cache  for caching weight data. It is maintained by the TSM
+from software TCB.
+
+2.4.4 Inside an NPU Core
+
+Task Execution Cell
+A Task Execution Cell (TEC) consists of scalar and vector processing units. Programs start from
+each TEC, different TECs point at the same start PC, and each TEC has independent PC for
+program execution. Each TEC has exclusive local memory for access.
+
+TECs are treated as independent processing threads over different data objects. Each TEC can
+start an independent command instruction to an asynchronized function unit, such as AIFF and
+DMA. Such command instruction execution shares the same memory setting as the core.
+
+Local Memory
+Local Memory (LM) is for each TEC to access exclusive data. It can be accessed via load/store
+instructions and DMA instructions from its associated TEC.
+
+Global    Direct Memory Access
+Each TEC can send requests from the TEC to the Global Direct Memory Access  (GDMA) unit
+individually. The GDMA unit is responsible for data movement across different memory space.
+GDMA accepts different requests from TECs and returns execution results and status to the
+corresponding TEC.
+
+Shared memory
+Shared memory works for all TECs inside a core. Shared memory has a fixed address entry for all
+TECs and asynchronized units to access.
+
+
+                     Copyright © 2024 Arm Technology (China) Co., Ltd. All rights reserved.
+                                                  Confidential
+                                                                                                         Page 31 of 310
+
+===== PDF PAGE 32 =====
+              Arm China Zhouyi X3 NPU Technical Reference Manual                                           Document ID: 7030001_0000_01_en
+                                                                                                                                      Issue: 01
+                                                                                                                            The Zhouyi X3 NPU
+
+
+             L1 Data Cache
+             L1 D-Cache is the shared data cache for all TECs inside a core. It enables multiple TECs to fetch
+             data at the same time, and it also serves AIFF/DMA instruction dispatch.
+
+             L0 Instruction Cache
+             L0 I-Cache is the unique instruction cache unit  inside each TEC. It handles instruction fetch
+             requests and returns instructions to the fetch unit upon cache hit. If there is a cache miss, the
+             request is forwarded to the L1 I-Cache to refill the corresponding cache line.
+
+             L1 Instruction Cache
+             L1 I-Cache is the instruction cache unit. It fetches instructions for the fetch unit. It enables
+             multiple TECs to fetch requests at the same time and returns instructions to the fetch unit. The
+             instructions are from either I-Cache memory or external memory .
+
+             AI Fixed Function
+             AI Fixed Function   (AIFF) works as a major fixed operation accelerated data processing unit. AIFF
+             can accept different requests from TECs and return execution results and status to the
+             corresponding TEC.
+
+             2.4.5 Power domains
+
+             The Zhouyi X3 NPU supports four power domains:
+             •    Top power domain
+             •    Cluster 0 power domain
+             •    Core 0 power domain in cluster 0
+             •    Core 1 power domain in cluster 0
+
+             The following table describes the power domains that the Zhouyi X3 NPU supports.
+
+Table 2-2: Power domain description
+
+Power domain                       Description
+Top power domain                      This domain is the top-level power domain of the NPU. The top power domain must be the first to
+                                   power up and the last to power down.
+Cluster 0 power domain             This domain is the cluster-level power domain.
+Core <n> power domain             In a cluster with multiple cores, there is one core <n> power domain per core, where n is the core
+                                   instance number. Each core power domain can be powered up or down separately.
+
+             The Power Management Unit (PMU) is responsible for communicating with the SoC system to
+             manage the NPU power domains.
+
+             The Zhouyi X3 NPU supports three types of clock domains:
+             •    System clock domains
+                  o    Top clock domain
+
+
+
+                                    Copyright © 2024 Arm Technology (China) Co., Ltd. All rights reserved.
+                                                                   Confidential
+                                                                                                                              Page 32 of 310
+
+===== PDF PAGE 33 =====
+ Arm China Zhouyi X3 NPU Technical Reference Manual                                       Document ID: 7030001_0000_01_en
+                                                                                                                     Issue: 01
+                                                                                                           The Zhouyi X3 NPU
+
+
+     o    Cluster 0 clock domain
+     o    Core 0 clock domain in cluster 0
+     o    Core 1 clock domain in cluster 0
+•    GM clock domain
+•    Debug clock domain
+
+The Zhouyi X3 NPU needs three clock inputs:
+•    One for top, cluster 0, core 0, and core 1
+•    One for GM for power consumption consideration
+•    One for the debug module
+
+Q-channel is used to control the clock of each power domain. The PMU processes the Q -channel
+protocol and generates clocks and resets.
+
+The power and isolation controls are not implemented in the NPU. For a strict sequence of clock,
+a reset when a power domain is powered on or off is required. See the Low Power Interface
+Specification ARM Q-Channel and P-Channel Interfaces for details.
+
+2.5   Interfaces
+
+The NPU processor has the following external interfaces:
+•    Four groups of AXI master interfaces
+•    AHB slave interface
+•    APB4 debug interface
+•    Interrupt signal
+•     Design For Test (DFT) scan enable signal
+•     User Defined Port (UDP) interface
+•    Q-channel of the core domain interface
+•    Q-channel of the cluster domain interface
+•    Q-channel of  the top domain interface
+
+2.5.1 AXI master interfaces
+
+There are four groups of AXI4 interfaces. They have the same attribute and connect to the
+external memory system.
+
+The AXI master interfaces conform to the AXI4 standard as described in the ARM AMBA AXI and
+ACE Protocol Specification.
+
+
+
+
+
+                      Copyright © 2024 Arm Technology (China) Co., Ltd. All rights reserved.
+                                                    Confidential
+                                                                                                             Page 33 of 310
+
+===== PDF PAGE 34 =====
+ Arm China Zhouyi X3 NPU Technical Reference Manual                                   Document ID: 7030001_0000_01_en
+                                                                                                               Issue: 01
+                                                                                                      The Zhouyi X3 NPU
+
+2.5.2 AHB slave interface
+
+The processor implements an AMBA AHB5 slave interface which is a 32-bit wide data interface
+that enables access to internal registers.
+
+2.5.3 APB debug interface
+
+The processor implements an AMBA APB4 slave interface which is a 32-    bit wide data interface
+as the debug interface. Only aligned access is supported. TrustZone is also supported for debug
+interface access.
+
+The debug interface runs under a separate debug clock.
+
+2.5.4 Interrupt signal
+
+The processor provides an interrupt output signal. When an interrupt occurs, the external device
+checks the interrupt status register and gets the NPU status.
+
+2.5.5 DFT scan enable signal
+
+The DFT scan enable signal DFTSE is the control signal for DFT. When DFTSE is valid, the
+design is in test mode.
+
+2.5.6 UDP interface
+
+This interface provides support for configuring SRAM of the NPU IP.
+
+2.5.7 Q-channel interface
+
+The processor implements a Q-channel interface to support four power domains. Each power
+domain can have independent Q-channels, but the PMU only covers a subset of power state
+patterns.
+
+For more information about the Q-chan nel interface, see the Low Power Interface Specification
+ARM Q-Channel and P-Channel Interfaces.
+
+2.6   Supported standards and specifications
+
+The processor complies with, or implements, the relevant Arm China architectural standards and
+protocols, and relevant external standards.
+
+2.7   Design tasks
+
+The Zhouyi X3 NPU is delivered as a synthesizable Register Transfer Level (RTL) description in
+
+                     Copyright © 2024 Arm Technology (China) Co., Ltd. All rights reserved.
+                                                  Confidential
+                                                                                                        Page 34 of 310
+
+===== PDF PAGE 35 =====
+              Arm China Zhouyi X3 NPU Technical Reference Manual                                         Document ID: 7030001_0000_01_en
+                                                                                                                                   Issue: 01
+                                                                                                                         The Zhouyi X3 NPU
+
+
+             Verilog HDL. Before you can use the Zhouyi X3 NPU, you must implement it, integrate it, and
+             program it.
+
+             A different party can perform each of the following tasks. Each task can include implementation
+             and integration choices that affect the behavior and features of the processor.
+
+             Implementation
+                    The implementer configures and synthesizes the RTL to produce a hard macrocell. This task
+                    includes integrating the real RAMs and clock-gated cell into the design.
+             Integration
+                    The integrator connects the macrocell into a SoC. This task includes connecting it to a
+                    memory system and peripherals.
+             Programming
+                    In the final task, the system programmer develops the software to configure and initialize
+                    the processor and tests the application software.
+
+             The operation of the final device depends on the following:
+             Build configuration
+                    The implementer chooses the options that affect how the RTL source files are pre-
+                    processed.
+                    These options usually include or exclude logic that affects one or more of the area,
+                    maximum frequency, and features of the resulting macrocell.
+             Configuration inputs
+                    The integrator configures some features of the processor by tying inputs to specific values.
+                    These configuration settings affect the start-up behavior before any software configuration
+                    is made.
+                    They can also limit the options available to the software.
+             Software configuration
+                    The programmer configures the processor by programming particular values into registers.
+                    The configuration choices affect the behavior of the processor.
+
+             2.8   Product revisions
+
+             The following table indicates the main differences in functionality between product revisions.
+
+Table 2-3: Product revisions
+
+Revision                       Notes
+r0p0                                         First release
+
+             Changes in functionality that have an impact on the documentation also appear in B.1 Revisions.
+
+
+
+
+
+                                   Copyright © 2024 Arm Technology (China) Co., Ltd. All rights reserved.
+                                                                  Confidential
+                                                                                                                            Page 35 of 310

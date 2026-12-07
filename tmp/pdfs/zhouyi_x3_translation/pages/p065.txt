@@ -1,0 +1,21 @@
+Copyright © 2024 Arm Technology (China) Co., Ltd. All rights reserved.  
+Confidential 
+ Page 65 of 310 
+Arm China Zhouyi X3 NPU Technical Reference Manual Document ID: 7030001_0000_01_en 
+Issue: 01  
+Memory map 
+ 
+  
+Figure 5-2: An example of ASX address translation 
+ 
+The following figure shows the internal memory address mapping for ASID 1/2/3. 
+Figure 5-3: Internal memory mapping for ASID 1/2/3 
+ 
+Each ASID base address is 4KB address aligned and translates requests from VA to PA. Each 
+address space is assigned with the read and write attribute and size limit attribute. In addition, 
+the base address includes: 
+• base_addr_lo, which is a lower 32-bit 4KB aligned base address. 
+• base_addr_hi, which is a higher 32-bit address setting to indicate which 4GB space is 
+available.  
+ 
+  

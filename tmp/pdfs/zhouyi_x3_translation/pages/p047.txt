@@ -1,0 +1,39 @@
+Copyright © 2024 Arm Technology (China) Co., Ltd. All rights reserved.  
+Confidential 
+ Page 47 of 310 
+Arm China Zhouyi X3 NPU Technical Reference Manual Document ID: 7030001_0000_01_en 
+Issue: 01  
+NPU core level functions 
+ 
+  
+Convolution/FC data formats 
+• Signed 8-bit data, 8-bit signed weight. 
+• Unsigned 8-bit data, 8-bit signed weight. 
+• Signed 8-bit data, 16-bit signed weight. 
+• Unsigned 8-bit data, 16-bit signed weight. 
+• Signed 16-bit data, 8-bit signed weight. 
+• Unsigned 16-bit data, 8-bit signed weight. 
+• Signed 16-bit data, 16-bit signed weight. 
+• Unsigned 16-bit data, 16-bit signed weight. 
+• Floating-point 16 data, floating-point 16 weight. 
+• Floating-point 16 data, signed int8 weight. 
+• Floating-point 16 data, signed int4 weight. 
+PE array 
+• Each PE supports INT8-DP8, INT16-DP2, and FP16-DP4. 
+• The weight is signed, and the data can be signed or unsigned. 
+• Each MTP with 2048 MACs (INT8)/512 MACs (INT16)/1024 MACs (FP16).  
+1-D Winograd F(2,3) 
+• The only supported convolution and kernel size is 3 x 3 with stride 1. 
+• Only signed/unsigned 8-bit data is supported. 
+• Only signed 8-bit weight is supported. 
+Feature map channel 
+• Support for NC’HWC32 (8-bit)/NC’HWC16 (16-bit) input format. 
+• Support for HWC/CHW RGB input format.  
+• The RGB mode input channel should be 1, 2, 3, or 4. 
+• The input channel can be any C alignment. 
+• The output channel can be any C alignment. 
+Dilated convolution 
+• The dilated factor can be 1, 2, 4, or 8. 
+• If the dilated rate is greater than 1, the stride must be equal to 1. 
+Depthwise convolution 
+• With the dilated factor, the stride must be 1. 

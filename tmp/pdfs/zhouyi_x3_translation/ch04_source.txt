@@ -1,0 +1,101 @@
+===== PDF PAGE 60 =====
+Copyright © 2024 Arm Technology (China) Co., Ltd. All rights reserved.  
+Confidential 
+ Page 60 of 310 
+Arm China Zhouyi X3 NPU Technical Reference Manual Document ID: 7030001_0000_01_en 
+Issue: 01  
+NPU top-level functions 
+ 
+  
+4 NPU top-level functions 
+This chapter describes the top-level functions of the Zhouyi X3 NPU. 
+4.1 Task scheduler 
+The task scheduler contains a set of hardware components which receive commands from the 
+host and dispatch tasks to the NPU execution units. It is a three-level scheduler, including Task 
+Scheduling Manager (TSM), Top Task Scheduler (TTS), and TEC Task Manager (TTM). They 
+cooperate to schedule the cluster, NPU core, and TECs to execute tasks. 
+Figure 4-1: Task scheduler structure 
+ 
+The host arranges tasks in Task Configuration Block (TCB) chain mode. When the host CPU puts a 
+TCB in the command pool in DDR, it will configure the NPU top TSM registers to kick off the 
+NPU and wait for interrupts to check the return status. 
+Each command is given with different QoS attributes to affect scheduling of the command within 
+the same command pool. Such scheduling over a high QoS command does not interrupt existing 
+running commands but waits for available resources to be scheduled in the command pool.   
+TSM 
+The TSM is on the NPU top. It receives commands from the host CPU and maintains the 
+command pool status. The TSM fetches TCBs from DDR, configures cluster registers, and sends 
+commands to the TTS which is in each NPU cluster and the TTM which is in each NPU core.  
+
+
+===== PDF PAGE 61 =====
+Copyright © 2024 Arm Technology (China) Co., Ltd. All rights reserved.  
+Confidential 
+ Page 61 of 310 
+Arm China Zhouyi X3 NPU Technical Reference Manual Document ID: 7030001_0000_01_en 
+Issue: 01  
+NPU top-level functions 
+ 
+  
+Figure 4-2: TSM structure 
+ 
+After a command pool is started by configuring the TSM register, the command pool will request 
+the scheduler. If multiple command pools request together, the round-robin arbitration strategy is 
+applied. The scheduler gets an arbitrated request of a command pool, and then starts to load a 
+TCB from DDR with the command pool base address (48-bit). 
+The first TCB must be an init-TCB, otherwise an error is recorded in the command pool status 
+register and the command is terminated. 
+The TSM loads the init-TCB and sends register writes to configure the cluster registers and core 
+registers. 
+The init-TCB contains GM configuration, address space extension configuration, and Segment 
+Management Unit configuration. 
+The TSM dynamically allocates GM pages to different cores based on the GM configuration size. 
+After that, the TSM loads the task TCB and dispatches the task TCB to a TEC. The TCBs in the 
+command pool are organized into groups. One group of tasks have the same group ID. All tasks 
+with the same group ID must be dispatched into the same core. 
+The TSM pre-loads many TCBs from DDR, handles dependencies of them, and dispatches free 
+tasks to the NPU core if free hardware resource is available. 
+For the dependency check of TCBs, see the Task Synchronization Across Cores/Clusters section in 
+3.5 Synchronization function. 
+
+
+===== PDF PAGE 62 =====
+Copyright © 2024 Arm Technology (China) Co., Ltd. All rights reserved.  
+Confidential 
+ Page 62 of 310 
+Arm China Zhouyi X3 NPU Technical Reference Manual Document ID: 7030001_0000_01_en 
+Issue: 01  
+NPU top-level functions 
+ 
+  
+4.2 TrustZone 
+The NPU supports the Arm TrustZone protocol. The system CSR contains the Non-secure (NS) bit 
+which can only be modified by secure requests through the slave interface.  
+The following rules are for TrustZone that the NPU supports: 
+• The NS bit indicates NPU secure state and can only be modified by secure requests, 
+regardless of NPU security state. 
+• The master interface indicates the current NPU secure state according to the NS bit.  
+• In non-secure state, system CSRs are accessible by either secure or non-secure requests. 
+• In secure state, system CSRs are only accessible by secure requests. 
+• In secure state, non-secure requests results in silent failures defined by Arm. In this case, a 
+non-secure write results in write nullification. A non-secure read results in an unpredictable 
+read data value. No error response is generated. 
+• The NPU only supports the debug function in non-secure state. 
+4.3 Debug function 
+The NPU provides CoreSight compliant methodology for the debug function. The Zhouyi X3 
+NPU provides a Debug Access Port (DAP) for CoreSight to connect to the NPU. The debug 
+domain is controlled as described in CoreSight. 
+The NPU does not provide a DAP component and the NPU debug function only works with the 
+CoreSight IP.   
+4.3.1 DAP interface 
+The DAP is compliant with the APB4 protocol. Only the bottom 12-bit DAP address bits are 
+used. The whole address space is 4K, which includes some reserved space for extension in the 
+future. 
+An APB response error occurs when accessing the reserved space. 
+ 
+4.3.2 TrustZone compliance 
+The DAP is compliant with TrustZone. Therefore, the Zhouyi X3 NPU DAP follows the 
+TrustZone implementation: 
+• The DAP only works in NPU non-secure state regardless of DAP request security state. 
+• The operation silently fails over secure state violation requests. 
+ 

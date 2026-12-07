@@ -1,0 +1,25 @@
+Copyright © 2024 Arm Technology (China) Co., Ltd. All rights reserved.  
+Confidential 
+ Page 53 of 310 
+Arm China Zhouyi X3 NPU Technical Reference Manual Document ID: 7030001_0000_01_en 
+Issue: 01  
+NPU core level functions 
+ 
+  
+Figure 3-10: A memory view of the address 
+ 
+All non-segmented regions behave the same both when the Segment Management Unit is on 
+and off. When the Segment Management Unit is off, the segmented region is not permitted to 
+access, and an error response is expected. 
+• The Segment Management Unit supports 8 configurable segments, and each segment can be 
+configured as 2 segment pages. 
+• The 32-bit remapping output address is used to access internal memory and external memory 
+space. 
+• The Segment Management Unit supports read/write privileges for each segment. If a request 
+violates the segment privilege, such request is logged as segment violation status.  
+o For write violation, such write operation is abandoned and an error response is returned.  
+o For read violation, such read operation is abandoned and an error response is returned. 
+• The Segment Management Unit supports ASID remapping.  
+o When ASID remapping is enabled, the ASID of the request can be changed to the new 
+ASID that is configured in the Segment Management Unit entry.  
+o When ASID remapping is disabled, the ASID of the request will be passed out directly. 

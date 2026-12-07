@@ -1,0 +1,20 @@
+Copyright © 2024 Arm Technology (China) Co., Ltd. All rights reserved.  
+Confidential 
+ Page 36 of 310 
+Arm China Zhouyi X3 NPU Technical Reference Manual Document ID: 7030001_0000_01_en 
+Issue: 01  
+NPU core level functions 
+ 
+  
+3 NPU core level functions 
+This chapter describes the core level functions of the Zhouyi X3 NPU. 
+3.1 Core overview 
+The NPU core works as an NN task group processing unit for each single NN task group. Each 
+NPU core consists of a group of TECs, which are homogenous processing domains, fixed 
+function units including AIFF and GDMA, and other optional customized function units. 
+Figure 3-1: Overview of the core    
+ 
+3.2 TEC 
+A TEC acts as an independent programmable unit for data processing and flow control. For each 
+TEC, it consists of homogenous scalar and vector processing functions and heterogeneous 
+GDMA and AIFF control functions.  

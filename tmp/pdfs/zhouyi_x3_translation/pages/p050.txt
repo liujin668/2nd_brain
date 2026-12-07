@@ -1,0 +1,42 @@
+Copyright © 2024 Arm Technology (China) Co., Ltd. All rights reserved.  
+Confidential 
+ Page 50 of 310 
+Arm China Zhouyi X3 NPU Technical Reference Manual Document ID: 7030001_0000_01_en 
+Issue: 01  
+NPU core level functions 
+ 
+  
+• E_mul and E_alu per-data parameters support fp/bf16->int16 and 
+int8/uint8/int16/uint16/fp16->fp32 conversion. 
+• Signed int8/int16/int32 per-layer, per-channel, per-data and per-surface parameter 
+data format for E pipe in integer mode. 
+• FP32 parameter data format for E pipe in floating-point mode. 
+• E_alu, E_mul and Clamp functions have the bypass option. 
+• E pipe supports E_alu and E_mul swap. 
+LUT pipe 
+• Implementation of no-linear formula (such as sigmoid, tanh, exp, and so on). 
+• Each ITP core supports loading two look-up table parameters in UnB, and the second 
+table parameter is used for ITP core-internal loop. 
+• Support for three working modes:  
+o Mirror mode 
+o Non-mirror mode 
+o Exp mode 
+• The supported LUT parameter format is int16 (integer mode) or FPX  (floating-point 
+mode fp24). 
+• Support for 513 entries for configuration. 
+• Support for out-of-range extension with max_slope and min_slope. 
+OCVT pipe 
+• Support for bias/scale/shift/fpsh with per-layer and per-channel parameters. 
+• Support for asymmetric subtraction with per-layer parameters. 
+• Support for int16 to fp16/bf16 conversion. 
+• Support for fp32->fp16 conversion or fp32->int8/uint8/int16/uint16/int32 
+conversion. 
+3.3.4 PTP 
+The PTP supports the following functions: 
+• Max/Min pooling. 
+• Average pooling. 
+• ROI pooling. 
+• Depth reduction pooling. 
+Max/Min pooling 
+• The kernel size is limited to:  
+o Size combination within 8 x 8 except 1 x 1.  

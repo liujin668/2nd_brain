@@ -1,0 +1,40 @@
+Copyright © 2024 Arm Technology (China) Co., Ltd. All rights reserved.  
+Confidential 
+ Page 41 of 310 
+Arm China Zhouyi X3 NPU Technical Reference Manual Document ID: 7030001_0000_01_en 
+Issue: 01  
+NPU core level functions 
+ 
+  
+shared unit to support both load and store instructions. 
+The supported instructions include: 
+• COP cache operation instruction 
+• Scalar load and store instruction with size=8-bit/16-bit/32-bit  
+• Float load and store instruction with size=16-bit/32-bit 
+• Vector continuous load and store instruction with size=8-bit/16-bit/32-bit/64-bit/128-bit 
+• Vector stride load and store instruction with size=8-bit/16-bit/32-bit/64-bit/128-bit  
+• Vector gather-scatter load and store instruction with size=8-bit/16-bit/32-bit/64-bit/128-bit  
+The accessible memory hierarchy includes: 
+• Memory mapping register space (only for scalar load and store instructions) 
+• Local memory space 
+• Cacheable DDR space 
+• Uncacheable DDR space 
+• Global SRAM space 
+• Shared SRAM space 
+3.2.7 Local Memory 
+Local Memory is the private memory for each TEC. The supported functions include: 
+• 32KB per TEC 
+• Two logic banks 
+• Eight ranks per bank 
+• 32-bit data width per rank  
+• Accessible by load/store instructions 
+• Accessible by DMA instructions 
+3.2.8 L1 data cache 
+The NPU L1 data cache is used to maintain the cache consistency within a core. All TECs inside 
+the core can access the L1 data cache. In addition to cacheable memory access and all types of 
+cache operations, the L1 data cache also takes in charge of command dispatch to read 
+descriptors for AIFF and DMA instructions. The main functions include: 
+• 64KB cache size 
+• 64B cache line 
+• Two logic banks, two ranks 
+• 8-way set-associative 

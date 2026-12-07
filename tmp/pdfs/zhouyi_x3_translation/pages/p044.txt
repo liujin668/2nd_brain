@@ -1,0 +1,21 @@
+Copyright © 2024 Arm Technology (China) Co., Ltd. All rights reserved.  
+Confidential 
+ Page 44 of 310 
+Arm China Zhouyi X3 NPU Technical Reference Manual Document ID: 7030001_0000_01_en 
+Issue: 01  
+NPU core level functions 
+ 
+  
+Figure 3-6: AIFF instruction encoding 
+ 
+Op_mode: AIFF instruction mode. 
+Rsync: To control the synchronization with TEC Synchronization Sync Flag. 
+Desp_fmt_ctrl: Reserved. 
+Rd: Point to the work activation descriptor. 
+Rn: Point to the parameter descriptor. 
+Rm: Point to the control descriptor. 
+There are three types of descriptors for AIFF operations.  
+The following figures show the details of these descriptors. 
+Figure 3-7: Activation descriptors 
+ 
+Activation descriptors are 256-bit aligned, with a fixed length for each node. 

@@ -1,0 +1,39 @@
+Copyright © 2024 Arm Technology (China) Co., Ltd. All rights reserved.  
+Confidential 
+ Page 29 of 310 
+Arm China Zhouyi X3 NPU Technical Reference Manual Document ID: 7030001_0000_01_en 
+Issue: 01  
+The Zhouyi X3 NPU 
+ 
+  
+Table 2-1: NPU configuration 
+Configuration Item X3-1304MP2 
+Multi-Cluster/ 
+Multi-Core 
+Number of clusters 1 
+Number of cores per cluster 2 
+Number of command pools 1 
+TPC Number of TECs per core 4 
+Number of AIFFs per core 2 
+Memory LSRAM size (each TEC) 32KB 
+L1 I-Cache size (each core) 64KB 
+L1 D-Cache size (each core) 64KB 
+Shared memory size (each core) 128KB 
+L2 cache size (each cluster) 512KB 
+Global memory size (each cluster) 8MB (4 slices) 
+AIFF MAC number 4096 
+Weight decompression function Supported 
+UnB size 256KB 
+MTP ACT RAM 64KB 
+MTP weight RAM 50KB 
+GDMA Number of channels 5 
+AXI master interface 1 Bus data width 512-bit 
+AXI master interface 2 Bus data width 512-bit 
+AXI master interface 3 Bus data width 512-bit 
+AXI master interface 4 Bus data width 512-bit 
+Host interface Protocol AHB5 
+2.4 Components 
+2.4.1 Zhouyi X3 NPU hierarchy 
+The Zhouyi X3 NPU can be configured as a single core, multiple cores, or multiple clusters. By 
+default, it includes all hierarchy levels and may simplify some levels to match the configuration.  
+The following figure shows the overall hierarchy of the Zhouyi X3 NPU. 

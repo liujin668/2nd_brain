@@ -1,0 +1,433 @@
+===== PDF PAGE 36 =====
+Copyright © 2024 Arm Technology (China) Co., Ltd. All rights reserved.  
+Confidential 
+ Page 36 of 310 
+Arm China Zhouyi X3 NPU Technical Reference Manual Document ID: 7030001_0000_01_en 
+Issue: 01  
+NPU core level functions 
+ 
+  
+3 NPU core level functions 
+This chapter describes the core level functions of the Zhouyi X3 NPU. 
+3.1 Core overview 
+The NPU core works as an NN task group processing unit for each single NN task group. Each 
+NPU core consists of a group of TECs, which are homogenous processing domains, fixed 
+function units including AIFF and GDMA, and other optional customized function units. 
+Figure 3-1: Overview of the core    
+ 
+3.2 TEC 
+A TEC acts as an independent programmable unit for data processing and flow control. For each 
+TEC, it consists of homogenous scalar and vector processing functions and heterogeneous 
+GDMA and AIFF control functions.  
+
+
+===== PDF PAGE 37 =====
+Copyright © 2024 Arm Technology (China) Co., Ltd. All rights reserved.  
+Confidential 
+ Page 37 of 310 
+Arm China Zhouyi X3 NPU Technical Reference Manual Document ID: 7030001_0000_01_en 
+Issue: 01  
+NPU core level functions 
+ 
+  
+Each TEC has internal local memory which is only accessible by each TEC and the local memory 
+provides the fastest memory access. 
+All TECs have unified external memory access with shared L1 instruction cache and L1 data 
+cache supported across TECs. 
+3.2.1 VLIW instruction 
+The Zhouyi X3 NPU supports the Zhouyi v3.1 architecture and instruction set which support 
+variable length 4-slot 128-bit instruction packet or 2-slot 64-bit instruction packet for scalar and 
+vector operations.   
+Figure 3-2: Instruction group slot assignment 
+ 
+The Zhouyi X3 NPU also supports Zhouyi v3.1 long instructions for asynchronized execution 
+units such as GDMA and AIFF. Zhouyi v3.1 instructions only support 64b packet for long 
+instructions, that is, only one long instruction is allowed in the VLIW packet. It does not support 
+long instructions in 128b VLIW packets.  
+
+
+===== PDF PAGE 38 =====
+Copyright © 2024 Arm Technology (China) Co., Ltd. All rights reserved.  
+Confidential 
+ Page 38 of 310 
+Arm China Zhouyi X3 NPU Technical Reference Manual Document ID: 7030001_0000_01_en 
+Issue: 01  
+NPU core level functions 
+ 
+  
+3.2.2 TEC pipeline stage 
+Fetch stage 
+Each TEC instruction fetching process is an independent fetching. Each TEC has an independent 
+L0 instruction cache for instruction fetching process. All TECs share the same instruction cache 
+and such instruction cache is designed as multi-bank access. Before reaching each TEC, 
+instructions will be pre-decoded with additional function information to the TEC pipeline. 
+Instructions are fetched as a packet and sent out to each TEC. 
+The instruction packet fetching of each TEC includes branch prediction or loop buffer to improve 
+instruction hit rate in each TEC. 
+Decode stage 
+Instruction packets are decoded in parallel and decoded instructions will be passed into different 
+processing pipelines.  
+For short instructions, execution pipelines are grouped, and separate instruction queues are 
+reserved for different instruction pipelines. That is, instructions within the same instruction 
+packet can be dispatched into separate instruction queues.  
+For a long instruction, such instruction will be dispatched to HTS and separate long instruction 
+execution. 
+Execution stage 
+Short instructions in the instruction queue will be issued into related execution pipelines.  
+When an instruction is issued for execution, operands will be fetched from the register file or 
+bypass path of the inflight execution pipeline. Prior to the instruction issue, such instruction will 
+be checked against hazards and packet synchronization. 
+MEM stage 
+The MEM stage is allocated for memory access or control registers. The arithmetic instructions 
+with long latency such as multiply instructions also go through the MEM stage. 
+WB stage 
+The WB stage collects instructions and stores instruction results into general-purpose registers. 
+3.2.3 Scalar Processing Unit 
+The Scalar Processing Unit (SPU) is one of the computing units to provide scalar computing 
+capability. It is responsible for scalar instructions, branch instructions, and control related 
+instructions. All arithmetic types of instructions are dual execution pipelines and other 
+instructions are kept as a single execution pipeline. 
+The bit width of scalar operands is 32.  
+The supported functions include:  
+
+===== PDF PAGE 39 =====
+Copyright © 2024 Arm Technology (China) Co., Ltd. All rights reserved.  
+Confidential 
+ Page 39 of 310 
+Arm China Zhouyi X3 NPU Technical Reference Manual Document ID: 7030001_0000_01_en 
+Issue: 01  
+NPU core level functions 
+ 
+  
+• Control flow operation 
+• Scalar arithmetic operation 
+• Multiply operation 
+• Bitwise and logic operation 
+• Special function of division and modulus 
+• Control and status register access 
+• Interrupt handling 
+3.2.4 Vector Processing Engine 
+The Vector Processing Engine (VPE) is one of the main computing units of the NPU to provide 
+Tensor/Vector processing capability. It consists of several independent data paths to support 
+ultra-wide vector data processing. Each data path is a Single Instruction Multiple Data (SIMD) 
+processing unit that can access both vector register files and scalar register files.  
+The VPE is responsible for integer vector instruction, permutation instruction and other 
+miscellaneous vector instructions. Integer arithmetic types of instructions are dual execution 
+pipelines and other instructions are kept as single execution pipeline. 
+The bit width of vector operands is 256. The VPE supports three kinds of data formats, including 
+byte (8-bit), half-word (16-bit), and word (32-bit).      
+The VPE supports both prediction mode and non-prediction mode. In prediction mode, 32-bit 
+prediction operands will be used for data element selection.   
+VPE data structure 
+T register data structure 
+The data structure in a Tensor register is shown as follows: 
+Figure 3-3: T register data structure 
+ 
+P register data structure 
+Zero/Merge mode: 
+
+
+===== PDF PAGE 40 =====
+Copyright © 2024 Arm Technology (China) Co., Ltd. All rights reserved.  
+Confidential 
+ Page 40 of 310 
+Arm China Zhouyi X3 NPU Technical Reference Manual Document ID: 7030001_0000_01_en 
+Issue: 01  
+NPU core level functions 
+ 
+  
+Figure 3-4: P register data structure 
+ 
+Merge mode in some special cases: 
+Figure 3-5: Special merge mode 
+ 
+3.2.5 Floating-point Processing Unit 
+The Floating-point Processing Unit (FPU) is one of the execution units to provide both scalar 
+floating-point and vector floating-point computing capabilities. Although considered as a separate 
+executing unit, the FPU shares the same register file with the vector register file.  
+The FPU supports three data formats: 
+• Single precision (FP32) 
+• Half precision floating point (FP16) 
+• Brain floating point (BF16) 
+ 
+The supported operations include: 
+• Arithmetic operations 
+• Move operations 
+• Conversion operations 
+• Compare operations 
+• Matrix Multiply with/without sparse support 
+• Mixed Precision Fused-Multiply-Add (FMA) operations 
+• Special function operations such as division, reciprocal, square-root, and reciprocal square-
+root 
+• Miscellaneous operations such as class, min, and max 
+3.2.6 Load Store Unit 
+The Load Store Unit (LSU) is responsible for all load/store type instructions including scalar and 
+vector. It has dual issue capability with one dedicated load instruction unit and one load-store 
+PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP
+PxPxPxPxPxPxPxPxPxPxPxPxPxPxPxPx
+PxxxPxxxPxxxPxxxPxxxPxxxPxxxPxxx
+Byte
+Halfword
+Word
+Zero/Merge Mode
+PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPWord/Halfword/Byte
+Special Merge Mode
+
+===== PDF PAGE 41 =====
+Copyright © 2024 Arm Technology (China) Co., Ltd. All rights reserved.  
+Confidential 
+ Page 41 of 310 
+Arm China Zhouyi X3 NPU Technical Reference Manual Document ID: 7030001_0000_01_en 
+Issue: 01  
+NPU core level functions 
+ 
+  
+shared unit to support both load and store instructions. 
+The supported instructions include: 
+• COP cache operation instruction 
+• Scalar load and store instruction with size=8-bit/16-bit/32-bit  
+• Float load and store instruction with size=16-bit/32-bit 
+• Vector continuous load and store instruction with size=8-bit/16-bit/32-bit/64-bit/128-bit 
+• Vector stride load and store instruction with size=8-bit/16-bit/32-bit/64-bit/128-bit  
+• Vector gather-scatter load and store instruction with size=8-bit/16-bit/32-bit/64-bit/128-bit  
+The accessible memory hierarchy includes: 
+• Memory mapping register space (only for scalar load and store instructions) 
+• Local memory space 
+• Cacheable DDR space 
+• Uncacheable DDR space 
+• Global SRAM space 
+• Shared SRAM space 
+3.2.7 Local Memory 
+Local Memory is the private memory for each TEC. The supported functions include: 
+• 32KB per TEC 
+• Two logic banks 
+• Eight ranks per bank 
+• 32-bit data width per rank  
+• Accessible by load/store instructions 
+• Accessible by DMA instructions 
+3.2.8 L1 data cache 
+The NPU L1 data cache is used to maintain the cache consistency within a core. All TECs inside 
+the core can access the L1 data cache. In addition to cacheable memory access and all types of 
+cache operations, the L1 data cache also takes in charge of command dispatch to read 
+descriptors for AIFF and DMA instructions. The main functions include: 
+• 64KB cache size 
+• 64B cache line 
+• Two logic banks, two ranks 
+• 8-way set-associative 
+
+===== PDF PAGE 42 =====
+Copyright © 2024 Arm Technology (China) Co., Ltd. All rights reserved.  
+Confidential 
+ Page 42 of 310 
+Arm China Zhouyi X3 NPU Technical Reference Manual Document ID: 7030001_0000_01_en 
+Issue: 01  
+NPU core level functions 
+ 
+  
+• Data coherence that follows the ACE cache coherence (MESI) protocol 
+• 256b width ACE interface 
+• 512b width AXI interface 
+• Utilization of the pseudo LRUM cache-replacement policy  
+• Support for the writeback policy 
+• Inclusive for TEC data buffer 
+• Low latency to refill TEC data buffer 
+• Hardware cache flush 
+• Different kinds of cache maintenance operations 
+• Command dispatch for AIFF/DMA instructions 
+• Support for disabling the cache function 
+3.2.9 L0 instruction cache 
+L0 I-Cache is the unique instruction cache unit inside each TEC. It handles instruction fetch requests and 
+returns instructions to the fetch unit upon cache hit. If there is a cache miss, the request is forwarded to 
+the L1 I-Cache to refill the corresponding cache line. 
+The features include: 
+• 8KB cache size 
+• 256B cache line 
+• 4-way set-associative 
+• Four logic banks 
+• Auto prefetch 
+• Global flush 
+• Support for disabling the cache function 
+• Support for fetch cancel when branch prediction fails 
+3.2.10 L1 instruction cache 
+The NPU L1 instruction cache is shared by all TECs inside a core. Each TEC requests instructions 
+separately. If a request hits in the instruction cache, it can fetch instructions directly and return to 
+the fetch unit. Otherwise, it should request instructions from external memory and write back to 
+the instruction cache, and then return the instructions to the fetch unit. 
+The features include: 
+• 64KB cache size 
+• 256B cache line 
+• 4-way set-associative  
+
+===== PDF PAGE 43 =====
+Copyright © 2024 Arm Technology (China) Co., Ltd. All rights reserved.  
+Confidential 
+ Page 43 of 310 
+Arm China Zhouyi X3 NPU Technical Reference Manual Document ID: 7030001_0000_01_en 
+Issue: 01  
+NPU core level functions 
+ 
+  
+• Four logic banks 
+• Support for requests of up to four TECs. Each TEC has an individual interface. 
+• Global flush 
+• Warmup prefetch 
+• Support for cache operations instruction for prefetch 
+• Support for disabling the cache function 
+• Support for read data out-of-order 
+• Support for read data interleave 
+• Support for read response error 
+The accessible memory hierarchy includes: 
+• Uncacheable DDR space 
+• Cacheable DDR space 
+3.3 AI Fixed Functions 
+The NPU Fixed Functions are a set of hardware accelerator functions. Each of these functions is 
+expected to perform a specific function needed by AI operations.  
+By default, there are three types of fixed functions: 
+• Matrix-to-Tensor Processing (MTP)—MTP produces tensor by matrix functions such as 
+convolution, fully-connected and average pooling. The Zhouyi X3 NPU has twin MTP 
+structure. MTP_0 and MTP_1 can be responsible for independent tasks, portioned tasks, or 
+batch tasks. 
+• Intra-Tensor and Inter-Tensor Processing (ITP)—ITP executes intra-tensor and inter-tensor 
+operations.  
+• Planar-to-Tensor Processing (PTP)—PTP produces tensor by planar functions such as pooling. 
+ 
+The AIFF unit works as a virtual hardware resource for all TECs.  
+An AIFF request starts as an instruction by a TEC. AIFF requests in the same TEC work as 
+asynchronized instructions and sync flags need to be used to maintain the asynchronized 
+instruction order. 
+3.3.1 AIFF instructions 
+AIFF instructions are 64-bit instructions, and each instruction must be put in a 64-bit VLIW 
+packet. 
+The following figure shows the AIFF instruction encoding. 
+
+===== PDF PAGE 44 =====
+Copyright © 2024 Arm Technology (China) Co., Ltd. All rights reserved.  
+Confidential 
+ Page 44 of 310 
+Arm China Zhouyi X3 NPU Technical Reference Manual Document ID: 7030001_0000_01_en 
+Issue: 01  
+NPU core level functions 
+ 
+  
+Figure 3-6: AIFF instruction encoding 
+ 
+Op_mode: AIFF instruction mode. 
+Rsync: To control the synchronization with TEC Synchronization Sync Flag. 
+Desp_fmt_ctrl: Reserved. 
+Rd: Point to the work activation descriptor. 
+Rn: Point to the parameter descriptor. 
+Rm: Point to the control descriptor. 
+There are three types of descriptors for AIFF operations.  
+The following figures show the details of these descriptors. 
+Figure 3-7: Activation descriptors 
+ 
+Activation descriptors are 256-bit aligned, with a fixed length for each node. 
+
+
+===== PDF PAGE 45 =====
+Copyright © 2024 Arm Technology (China) Co., Ltd. All rights reserved.  
+Confidential 
+ Page 45 of 310 
+Arm China Zhouyi X3 NPU Technical Reference Manual Document ID: 7030001_0000_01_en 
+Issue: 01  
+NPU core level functions 
+ 
+  
+Figure 3-8: Parameter descriptors 
+ 
+Parameter descriptors are 256-bit aligned, with a fixed length for each node. 
+Figure 3-9: Control descriptors 
+ 
+Control descriptors are 256-bit aligned, with a variable length for each node.  
+• EOF(End-of-Node): 0x81   
+• NOE(None-End-of-Node): 0x18 
+• Next_desc_addr: Points to the next descriptor node. 
+• Next_desc_length: The length of the next descriptor node (number of 256 bits). 
+• Cur_desc_length: The length of the current descriptor node (number of 256 bits). 
+• Loop cfg: The loop times of the current descriptor node. 
+• csr_unit:  
+o [31:22]: Reserved 
+
+
+===== PDF PAGE 46 =====
+Copyright © 2024 Arm Technology (China) Co., Ltd. All rights reserved.  
+Confidential 
+ Page 46 of 310 
+Arm China Zhouyi X3 NPU Technical Reference Manual Document ID: 7030001_0000_01_en 
+Issue: 01  
+NPU core level functions 
+ 
+  
+o [21:16]: The length of a csr_unit configuration 
+o [15:11]: Reserved 
+o [10:0]: The base address of a csr_unit configuration 
+• Some csr_unit sets are shown in char as an example. 
+3.3.2 MTP 
+Up to two MTPs are available for different tasks: 
+• Batch task. Two MTPs share the same weight. 
+• Partition task. Input channel or output channel partition. 
+• Independent task. 
+ 
+The MTP has the following features and restrictions: 
+Input convolution and operation configuration 
+• The input feature map supports up to 4096 (w) x 4096 (h) x 4096 (c).  
+• The input activation width*height*channel is less than 16Mbytes. 
+• The kernel width/height can be 1–13. The X/Y stride is restricted to 1–7 and should be no 
+larger than the kernel width/height. 
+• DC mode, dilated convolution, depthwise convolution, Winograd convolution, deconvolution, 
+RGB mode, FC mode, matmul, average pooling, and bypass mode. 
+• Support for activation per-layer bias compensation. 
+• Support for weight per-channel/per-layer bias compensation (for asymmetric quantization). 
+• Support for down-sample convolution. 
+o Kernel size width and height are equal to 1. 
+o Convolution stride is equal to 1. 
+o Convolution padding size is equal to 0. 
+Output precision 
+• 8-bit accumulation saturated is 32-bit. 
+• 16-bit accumulation saturated is 48-bit and shifts to 32-bit output. 
+• FP32 for floating-point mode. 
+Convolution padding 
+• Different padding sizes (Left/Right/Up/Bottom). 
+• Per-channel and per-layer padding mode. The padding value can be configured. 
+• The padding size can be 0–63. 
+
+===== PDF PAGE 47 =====
+Copyright © 2024 Arm Technology (China) Co., Ltd. All rights reserved.  
+Confidential 
+ Page 47 of 310 
+Arm China Zhouyi X3 NPU Technical Reference Manual Document ID: 7030001_0000_01_en 
+Issue: 01  
+NPU core level functions 
+ 
+  
+Convolution/FC data formats 
+• Signed 8-bit data, 8-bit signed weight. 
+• Unsigned 8-bit data, 8-bit signed weight. 
+• Signed 8-bit data, 16-bit signed weight. 
+• Unsigned 8-bit data, 16-bit signed weight. 
+• Signed 16-bit data, 8-bit signed weight. 
+• Unsigned 16-bit data, 8-bit signed weight. 
+• Signed 16-bit data, 16-bit signed weight. 
+• Unsigned 16-bit data, 16-bit signed weight. 
+• Floating-point 16 data, floating-point 16 weight. 
+• Floating-point 16 data, signed int8 weight. 
+• Floating-point 16 data, signed int4 weight. 
+PE array 
+• Each PE supports INT8-DP8, INT16-DP2, and FP16-DP4. 
+• The weight is signed, and the data can be signed or unsigned. 
+• Each MTP with 2048 MACs (INT8)/512 MACs (INT16)/1024 MACs (FP16).  
+1-D Winograd F(2,3) 
+• The only supported convolution and kernel size is 3 x 3 with stride 1. 
+• Only signed/unsigned 8-bit data is supported. 
+• Only signed 8-bit weight is supported. 
+Feature map channel 
+• Support for NC’HWC32 (8-bit)/NC’HWC16 (16-bit) input format. 
+• Support for HWC/CHW RGB input format.  
+• The RGB mode input channel should be 1, 2, 3, or 4. 
+• The input channel can be any C alignment. 
+• The output channel can be any C alignment. 
+Dilated convolution 
+• The dilated factor can be 1, 2, 4, or 8. 
+• If the dilated rate is greater than 1, the stride must be equal to 1. 
+Depthwise convolution 
+• With the dilated factor, the stride must be 1. 

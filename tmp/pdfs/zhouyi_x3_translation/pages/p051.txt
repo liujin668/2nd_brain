@@ -1,0 +1,42 @@
+Copyright © 2024 Arm Technology (China) Co., Ltd. All rights reserved.  
+Confidential 
+ Page 51 of 310 
+Arm China Zhouyi X3 NPU Technical Reference Manual Document ID: 7030001_0000_01_en 
+Issue: 01  
+NPU core level functions 
+ 
+  
+o 1 x 1 with the stride as 2.  
+• The stride size is less than or equal to 5 and less than or equal to the kennel dimension size.  
+• The padding size is less than or equal to 5 and less than the kennel dimension size.  
+• The input feature map supports up to 4096 (w) x 4096 (h) x 4096 (c).  
+• Input/output activation can be:   
+o sint8/uint8 (8-bit mode).  
+o sint16/uint16 (16-bit mode).  
+o sint16/uint16 (16-bit mode) inflight converted from FP16/BF16.  
+o fp16 (floating-point mode).  
+• Channel alignment to 1 for int8/int16/fp16 formats. 
+Average pooling 
+• The kernel size is limited to:  
+o Size combination within 8 x 8 except 1 x 1.  
+o 1 x 1 with the stride as 2.  
+• The stride size is less than or equal to 5 and less than or equal to the kennel dimension size.  
+• The padding size is less than or equal to 5 and less than the kennel dimension size.  
+• The input feature map supports up to 4096 (w) x 4096 (h) x 4096 (c).  
+• 16 bits signed scale value and 6 bits shift number are used for 8-bit/16-bit mode, and fp16 
+scale value is used for floating-point mode.  
+• Input/output activation can be:   
+o sint8/uint8 (8-bit mode).  
+o sint16/uint16 (16-bit mode). 
+o sint16/uint16 (16-bit mode) inflight converted from FP16/BF16. 
+o fp16 (floating-point mode).  
+• Channel alignment to 1 for int8/int16/fp16 formats. 
+ROI pooling 
+• Max/Min/Average pooling. 
+• Max/Min pooling index mode. 
+• The region input width is less than or equal to 4096. 
+• The region input height is less than or equal to 4096. 
+• The region output width is less than or equal to 128. 
+• The region output height is less than or equal to 128. 
+• Kernel_W x Kernel_H is less than or equal to 256 except 1 x 1. 
+• The pad size is less than or equal to 128 and less than the kernel dimension size. 

@@ -1,0 +1,35 @@
+Copyright © 2024 Arm Technology (China) Co., Ltd. All rights reserved.  
+Confidential 
+ Page 34 of 310 
+Arm China Zhouyi X3 NPU Technical Reference Manual Document ID: 7030001_0000_01_en 
+Issue: 01  
+The Zhouyi X3 NPU 
+ 
+  
+2.5.2 AHB slave interface 
+The processor implements an AMBA AHB5 slave interface which is a 32-bit wide data interface 
+that enables access to internal registers. 
+2.5.3 APB debug interface 
+The processor implements an AMBA APB4 slave interface which is a 32-bit wide data interface 
+as the debug interface. Only aligned access is supported. TrustZone is also supported for debug 
+interface access. 
+The debug interface runs under a separate debug clock. 
+2.5.4 Interrupt signal 
+The processor provides an interrupt output signal. When an interrupt occurs, the external device 
+checks the interrupt status register and gets the NPU status. 
+2.5.5 DFT scan enable signal 
+The DFT scan enable signal DFTSE is the control signal for DFT. When DFTSE is valid, the 
+design is in test mode. 
+2.5.6 UDP interface 
+This interface provides support for configuring SRAM of the NPU IP. 
+2.5.7 Q-channel interface 
+The processor implements a Q-channel interface to support four power domains. Each power 
+domain can have independent Q-channels, but the PMU only covers a subset of power state 
+patterns.  
+For more information about the Q-channel interface, see the Low Power Interface Specification 
+ARM Q-Channel and P-Channel Interfaces. 
+2.6 Supported standards and specifications 
+The processor complies with, or implements, the relevant Arm China architectural standards and 
+protocols, and relevant external standards. 
+2.7 Design tasks 
+The Zhouyi X3 NPU is delivered as a synthesizable Register Transfer Level (RTL) description in 

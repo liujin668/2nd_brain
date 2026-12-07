@@ -1,0 +1,18 @@
+Copyright © 2024 Arm Technology (China) Co., Ltd. All rights reserved.  
+Confidential 
+ Page 59 of 310 
+Arm China Zhouyi X3 NPU Technical Reference Manual Document ID: 7030001_0000_01_en 
+Issue: 01  
+NPU core level functions 
+ 
+  
+The GDMA unit has five channels, four of which are used for direct movement and immediate 
+data movement individually, and the other one is used for transpose and upsampling. 
+The following table shows the DMA functions. 
+Table 3-4: DMA functions 
+DMA function Unit and location Description 
+Direct movement GDMA Including 1D/2D/3D data movement 
+Transpose/Transform GDMA Data format change 
+Upsampling GDMA Data upsampling 
+Immediate movement GDMA Use immediate data to fill target locations. 
+ 

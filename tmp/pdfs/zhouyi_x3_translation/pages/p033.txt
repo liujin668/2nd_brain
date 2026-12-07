@@ -1,0 +1,38 @@
+Copyright © 2024 Arm Technology (China) Co., Ltd. All rights reserved.  
+Confidential 
+ Page 33 of 310 
+Arm China Zhouyi X3 NPU Technical Reference Manual Document ID: 7030001_0000_01_en 
+Issue: 01  
+The Zhouyi X3 NPU 
+ 
+  
+o Cluster 0 clock domain 
+o Core 0 clock domain in cluster 0 
+o Core 1 clock domain in cluster 0 
+• GM clock domain 
+• Debug clock domain 
+The Zhouyi X3 NPU needs three clock inputs: 
+• One for top, cluster 0, core 0, and core 1 
+• One for GM for power consumption consideration 
+• One for the debug module 
+Q-channel is used to control the clock of each power domain. The PMU processes the Q-channel 
+protocol and generates clocks and resets. 
+The power and isolation controls are not implemented in the NPU. For a strict sequence of clock, 
+a reset when a power domain is powered on or off is required. See the Low Power Interface 
+Specification ARM Q-Channel and P-Channel Interfaces for details. 
+2.5 Interfaces 
+The NPU processor has the following external interfaces: 
+• Four groups of AXI master interfaces 
+• AHB slave interface 
+• APB4 debug interface 
+• Interrupt signal 
+• Design For Test (DFT) scan enable signal 
+• User Defined Port (UDP) interface 
+• Q-channel of the core domain interface 
+• Q-channel of the cluster domain interface 
+• Q-channel of the top domain interface 
+2.5.1 AXI master interfaces 
+There are four groups of AXI4 interfaces. They have the same attribute and connect to the 
+external memory system.  
+The AXI master interfaces conform to the AXI4 standard as described in the ARM AMBA AXI and 
+ACE Protocol Specification. 

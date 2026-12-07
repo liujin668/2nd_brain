@@ -1,0 +1,45 @@
+Copyright © 2024 Arm Technology (China) Co., Ltd. All rights reserved.  
+Confidential 
+ Page 58 of 310 
+Arm China Zhouyi X3 NPU Technical Reference Manual Document ID: 7030001_0000_01_en 
+Issue: 01  
+NPU core level functions 
+ 
+  
+• Direct data movement 
+• Various NN data format transformation:  
+o NCHW <-> NHWC 
+o NHWC <-> NC’HWC32 
+o NHWC <-> NC’HWC16 
+• 2D shape transpose under data formats: 
+o NC’HWC32 
+o NC’HWC16 
+o NCHW 
+• Upsampling 
+• Immediate movement 
+• 3D/2D data movement 
+• Four groups of 512-bit data bus 
+• Error recording 
+ 
+The DMA can provide services to direct data operations for the following movement types: 
+• Local memory to external memory address, or external memory to local memory 
+• Shared memory to external memory address, or external memory to shared memory 
+• Memory copy between different external memory mapping 
+ 
+For immediate data movement, the DMA only supports the following movement types: 
+• Immediate data to external memory  
+• Immediate data to local memory  
+• Immediate data to shared memory 
+ 
+For upsampling data movement, the DMA only supports the following movement types: 
+• Local memory to external memory  
+• Shared memory to external memory 
+• External memory to external memory 
+ 
+For transform/transpose data movement, the DMA only supports the following movement types: 
+• Local memory to external memory address, or external memory to local memory 
+• Shared memory to external memory address, or external memory to shared memory 
+• Memory copy between different external memory mappings 
+ 
+The Zhouyi X3 NPU implements a Global Direct Memory Access (GDMA) unit to execute DMA 
+instructions, and the GDMA unit works as a virtual hardware resource for all TECs.  

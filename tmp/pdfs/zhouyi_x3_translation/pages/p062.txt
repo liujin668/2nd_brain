@@ -1,0 +1,39 @@
+Copyright © 2024 Arm Technology (China) Co., Ltd. All rights reserved.  
+Confidential 
+ Page 62 of 310 
+Arm China Zhouyi X3 NPU Technical Reference Manual Document ID: 7030001_0000_01_en 
+Issue: 01  
+NPU top-level functions 
+ 
+  
+4.2 TrustZone 
+The NPU supports the Arm TrustZone protocol. The system CSR contains the Non-secure (NS) bit 
+which can only be modified by secure requests through the slave interface.  
+The following rules are for TrustZone that the NPU supports: 
+• The NS bit indicates NPU secure state and can only be modified by secure requests, 
+regardless of NPU security state. 
+• The master interface indicates the current NPU secure state according to the NS bit.  
+• In non-secure state, system CSRs are accessible by either secure or non-secure requests. 
+• In secure state, system CSRs are only accessible by secure requests. 
+• In secure state, non-secure requests results in silent failures defined by Arm. In this case, a 
+non-secure write results in write nullification. A non-secure read results in an unpredictable 
+read data value. No error response is generated. 
+• The NPU only supports the debug function in non-secure state. 
+4.3 Debug function 
+The NPU provides CoreSight compliant methodology for the debug function. The Zhouyi X3 
+NPU provides a Debug Access Port (DAP) for CoreSight to connect to the NPU. The debug 
+domain is controlled as described in CoreSight. 
+The NPU does not provide a DAP component and the NPU debug function only works with the 
+CoreSight IP.   
+4.3.1 DAP interface 
+The DAP is compliant with the APB4 protocol. Only the bottom 12-bit DAP address bits are 
+used. The whole address space is 4K, which includes some reserved space for extension in the 
+future. 
+An APB response error occurs when accessing the reserved space. 
+ 
+4.3.2 TrustZone compliance 
+The DAP is compliant with TrustZone. Therefore, the Zhouyi X3 NPU DAP follows the 
+TrustZone implementation: 
+• The DAP only works in NPU non-secure state regardless of DAP request security state. 
+• The operation silently fails over secure state violation requests. 
+ 

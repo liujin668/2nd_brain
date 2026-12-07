@@ -1,0 +1,22 @@
+Copyright © 2024 Arm Technology (China) Co., Ltd. All rights reserved.  
+Confidential 
+ Page 30 of 310 
+Arm China Zhouyi X3 NPU Technical Reference Manual Document ID: 7030001_0000_01_en 
+Issue: 01  
+The Zhouyi X3 NPU 
+ 
+  
+Figure 2-2: NPU hierarchy 
+ 
+2.4.2 Top-level components 
+Task Scheduling Manager 
+The Task Scheduling Manager (TSM) works as a host task interface to the NPU data processing 
+unit. The TSM is responsible for initializing and scheduling tasks to the NPU core data processing 
+unit. 
+NPU cluster 
+The NPU cluster includes all data processing units for different tasks. Each cluster may include 
+multiple NPU cores for different host tasks execution in parallel. All tasks under the same cluster 
+need to share the same context over the same running time.  
+Debug  
+The debug interface is for debug functions to connect to each core from the external debug 
+channel. 

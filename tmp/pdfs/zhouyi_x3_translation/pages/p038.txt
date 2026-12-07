@@ -1,0 +1,42 @@
+Copyright © 2024 Arm Technology (China) Co., Ltd. All rights reserved.  
+Confidential 
+ Page 38 of 310 
+Arm China Zhouyi X3 NPU Technical Reference Manual Document ID: 7030001_0000_01_en 
+Issue: 01  
+NPU core level functions 
+ 
+  
+3.2.2 TEC pipeline stage 
+Fetch stage 
+Each TEC instruction fetching process is an independent fetching. Each TEC has an independent 
+L0 instruction cache for instruction fetching process. All TECs share the same instruction cache 
+and such instruction cache is designed as multi-bank access. Before reaching each TEC, 
+instructions will be pre-decoded with additional function information to the TEC pipeline. 
+Instructions are fetched as a packet and sent out to each TEC. 
+The instruction packet fetching of each TEC includes branch prediction or loop buffer to improve 
+instruction hit rate in each TEC. 
+Decode stage 
+Instruction packets are decoded in parallel and decoded instructions will be passed into different 
+processing pipelines.  
+For short instructions, execution pipelines are grouped, and separate instruction queues are 
+reserved for different instruction pipelines. That is, instructions within the same instruction 
+packet can be dispatched into separate instruction queues.  
+For a long instruction, such instruction will be dispatched to HTS and separate long instruction 
+execution. 
+Execution stage 
+Short instructions in the instruction queue will be issued into related execution pipelines.  
+When an instruction is issued for execution, operands will be fetched from the register file or 
+bypass path of the inflight execution pipeline. Prior to the instruction issue, such instruction will 
+be checked against hazards and packet synchronization. 
+MEM stage 
+The MEM stage is allocated for memory access or control registers. The arithmetic instructions 
+with long latency such as multiply instructions also go through the MEM stage. 
+WB stage 
+The WB stage collects instructions and stores instruction results into general-purpose registers. 
+3.2.3 Scalar Processing Unit 
+The Scalar Processing Unit (SPU) is one of the computing units to provide scalar computing 
+capability. It is responsible for scalar instructions, branch instructions, and control related 
+instructions. All arithmetic types of instructions are dual execution pipelines and other 
+instructions are kept as a single execution pipeline. 
+The bit width of scalar operands is 32.  
+The supported functions include:  

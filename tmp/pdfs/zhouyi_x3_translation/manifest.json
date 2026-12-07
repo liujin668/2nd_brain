@@ -1,0 +1,31 @@
+{
+  "source": "C:\\Users\\jinliu01\\OneDrive - ARM China\\文档\\Specs\\ARM\\Zhouyi_X3_NPU_TRM_7030001_0000_01_en.pdf",
+  "pages": 310,
+  "segments": {
+    "ch01": [
+      19,
+      22
+    ],
+    "ch02": [
+      23,
+      35
+    ],
+    "ch03a": [
+      36,
+      47
+    ],
+    "ch03b": [
+      48,
+      59
+    ],
+    "ch04": [
+      60,
+      62
+    ],
+    "ch05": [
+      63,
+      65
+    ]
+  },
+  "output": "C:\\Users\\jinliu01\\OneDrive - ARM China\\文档\\Obsidian Vault\\2nd_brain\\2nd_brain\\Zhouyi"
+}

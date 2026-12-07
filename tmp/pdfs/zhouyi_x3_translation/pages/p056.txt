@@ -1,0 +1,46 @@
+Copyright © 2024 Arm Technology (China) Co., Ltd. All rights reserved.  
+Confidential 
+ Page 56 of 310 
+Arm China Zhouyi X3 NPU Technical Reference Manual Document ID: 7030001_0000_01_en 
+Issue: 01  
+NPU core level functions 
+ 
+  
+Operation Target Description 
+Global Sync Flag Similar to the Read Global Sync Flag operation, the execution will only 
+proceed when the read synchronization is completed. 
+ 
+As the usage guidance for a command, if the command only has one synchronization 
+dependency, the write and read synchronization event flag shall be the same. If the command is 
+expected to have dependency over two or all sync flags, the read target can point to a different 
+flag compared to the write flag. 
+Core Synchronization Across TECs 
+The core global synchronization can be provided across TECs inside the same core. After WFE 
+(mode 2) is executed, the TEC yields the current execution to the core level synchronization. 
+After the core level synchronization is completed, the TEC will resume from the previous 
+execution. 
+Table 3-2: Core synchronization 
+Operation Target Description 
+WFE (mode 2) Global Synchronization The synchronization process waits for all enabled TECs to yield the execution. In such 
+process, yielded TECs will be stalled until all enabled TECs have run to the same 
+synchronization point. After that, all enabled TECs will resume from the previous 
+yielded point and continue the execution. 
+Others Reserved 
+Task Synchronization Across Cores/Clusters 
+The synchronization across cores/clusters is completed by software through TCBs when they are 
+loaded from external memory to the command pool of the TSM.  
+There are three types of dependency for TCBs as shown in the following table. 
+Table 3-3: TCB dependency 
+TCB dependency type Description 
+No_dep The TCB has no dependency with the previous TCB, and it can be issued immediately. 
+Grp_dep The TCB group has dependency with the indicated TCB group (given group ID), so it cannot be issued 
+until the indicated TCB group is completed. 
+All_dep The TCB has dependency with all previous TCBs, so it cannot be issued until all the previous TCBs are 
+completed. 
+ 
+When the TSM selects a TCB to issue, the dependency will be checked. 
+3.6 Direct Memory Access 
+A Direct Memory Access (DMA) request starts as an instruction by a TEC. DMA requests in the 
+same TEC work as asynchronized instructions and sync flags need to be used to maintain the 
+asynchronized instruction order. DMA requests across TECs are treated as independent DMA 
+channels and the data order shall be maintained by programmers to avoid address overlapping. 

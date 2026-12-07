@@ -1,0 +1,38 @@
+Copyright © 2024 Arm Technology (China) Co., Ltd. All rights reserved.  
+Confidential 
+ Page 19 of 310 
+Arm China Zhouyi X3 NPU Technical Reference Manual Document ID: 7030001_0000_01_en 
+Issue: 01  
+Introduction 
+ 
+  
+1 Introduction 
+1.1 Product revision status 
+The rxpy identifier indicates the revision status of the product described in this manual, for 
+example, r1p2, where: 
+rx Identifies the major revision of the product, for example, r1. 
+py Identifies the minor revision or modification status of the product, for example, p2. 
+1.2 Intended audience 
+This manual is for system designers, system integrators, and programmers designing or 
+programming a System-on-Chip (SoC) using an Arm China Zhouyi X3 Neural Processing Unit (NPU). 
+1.3 Conventions 
+The following subsections describe conventions used in Arm China documents. 
+Glossary 
+Arm China uses Arm® Glossary which is a list of terms used in Arm China documentation, 
+together with definitions for those terms. The Arm Glossary does not contain terms that are 
+industry standard unless the Arm differs from the generally accepted meaning. 
+See the Arm Glossary for more information: developer.arm.com/glossary. 
+Typographic conventions 
+ 
+Convention Use 
+italic Citations. 
+bold Interface elements, such as menu names.  
+Signal names.  
+Terms in descriptive lists, where appropriate. 
+monospace Text that you can enter at the keyboard, such as commands, file and program names, and source code. 
+monospace bold Language keywords when used outside example code. 
+monospace underline A permitted abbreviation for a command or option. You can enter the underlined text instead of the full 
+command or option name. 
+<and> Encloses replaceable terms for assembler syntax where they appear in code or code fragments.  
+For example: 
+MRC p15, 0, <Rd>, <CRn>, <CRm>, <Opcode_2> 

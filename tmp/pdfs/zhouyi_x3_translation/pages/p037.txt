@@ -1,0 +1,22 @@
+Copyright © 2024 Arm Technology (China) Co., Ltd. All rights reserved.  
+Confidential 
+ Page 37 of 310 
+Arm China Zhouyi X3 NPU Technical Reference Manual Document ID: 7030001_0000_01_en 
+Issue: 01  
+NPU core level functions 
+ 
+  
+Each TEC has internal local memory which is only accessible by each TEC and the local memory 
+provides the fastest memory access. 
+All TECs have unified external memory access with shared L1 instruction cache and L1 data 
+cache supported across TECs. 
+3.2.1 VLIW instruction 
+The Zhouyi X3 NPU supports the Zhouyi v3.1 architecture and instruction set which support 
+variable length 4-slot 128-bit instruction packet or 2-slot 64-bit instruction packet for scalar and 
+vector operations.   
+Figure 3-2: Instruction group slot assignment 
+ 
+The Zhouyi X3 NPU also supports Zhouyi v3.1 long instructions for asynchronized execution 
+units such as GDMA and AIFF. Zhouyi v3.1 instructions only support 64b packet for long 
+instructions, that is, only one long instruction is allowed in the VLIW packet. It does not support 
+long instructions in 128b VLIW packets.  

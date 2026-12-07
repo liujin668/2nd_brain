@@ -1,0 +1,24 @@
+Copyright © 2024 Arm Technology (China) Co., Ltd. All rights reserved.  
+Confidential 
+ Page 63 of 310 
+Arm China Zhouyi X3 NPU Technical Reference Manual Document ID: 7030001_0000_01_en 
+Issue: 01  
+Memory map 
+ 
+  
+5 Memory map 
+This chapter describes the memory map of the Zhouyi X3 NPU. 
+5.1 Memory space 
+The following figure shows an overview of the memory space. 
+Figure 5-1: NPU memory space 
+                               
+5.2 Cluster region 
+The cluster region is for cluster related access and control: 
+• Global Memory Fixed Entry is reserved as a fixed address entry for scratch map global 
+memory. If GM is remapped to other regions, the fixed entry is available.  
+• The GM region is divided into pages with dynamic allocation managed by the TSM. 
+• Cluster MMR is reserved as the memory map register address for cluster control. 
+5.3 Core region 
+The core region is for core related access and control: 
+• Segment Remap Region 0–7 (per core) 
+Segment Remap Region is used to remap different physical memory regions into this segment 

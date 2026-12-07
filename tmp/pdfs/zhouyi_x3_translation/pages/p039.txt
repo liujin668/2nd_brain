@@ -1,0 +1,34 @@
+Copyright © 2024 Arm Technology (China) Co., Ltd. All rights reserved.  
+Confidential 
+ Page 39 of 310 
+Arm China Zhouyi X3 NPU Technical Reference Manual Document ID: 7030001_0000_01_en 
+Issue: 01  
+NPU core level functions 
+ 
+  
+• Control flow operation 
+• Scalar arithmetic operation 
+• Multiply operation 
+• Bitwise and logic operation 
+• Special function of division and modulus 
+• Control and status register access 
+• Interrupt handling 
+3.2.4 Vector Processing Engine 
+The Vector Processing Engine (VPE) is one of the main computing units of the NPU to provide 
+Tensor/Vector processing capability. It consists of several independent data paths to support 
+ultra-wide vector data processing. Each data path is a Single Instruction Multiple Data (SIMD) 
+processing unit that can access both vector register files and scalar register files.  
+The VPE is responsible for integer vector instruction, permutation instruction and other 
+miscellaneous vector instructions. Integer arithmetic types of instructions are dual execution 
+pipelines and other instructions are kept as single execution pipeline. 
+The bit width of vector operands is 256. The VPE supports three kinds of data formats, including 
+byte (8-bit), half-word (16-bit), and word (32-bit).      
+The VPE supports both prediction mode and non-prediction mode. In prediction mode, 32-bit 
+prediction operands will be used for data element selection.   
+VPE data structure 
+T register data structure 
+The data structure in a Tensor register is shown as follows: 
+Figure 3-3: T register data structure 
+ 
+P register data structure 
+Zero/Merge mode: 

@@ -1,0 +1,28 @@
+Copyright © 2024 Arm Technology (China) Co., Ltd. All rights reserved.  
+Confidential 
+ Page 61 of 310 
+Arm China Zhouyi X3 NPU Technical Reference Manual Document ID: 7030001_0000_01_en 
+Issue: 01  
+NPU top-level functions 
+ 
+  
+Figure 4-2: TSM structure 
+ 
+After a command pool is started by configuring the TSM register, the command pool will request 
+the scheduler. If multiple command pools request together, the round-robin arbitration strategy is 
+applied. The scheduler gets an arbitrated request of a command pool, and then starts to load a 
+TCB from DDR with the command pool base address (48-bit). 
+The first TCB must be an init-TCB, otherwise an error is recorded in the command pool status 
+register and the command is terminated. 
+The TSM loads the init-TCB and sends register writes to configure the cluster registers and core 
+registers. 
+The init-TCB contains GM configuration, address space extension configuration, and Segment 
+Management Unit configuration. 
+The TSM dynamically allocates GM pages to different cores based on the GM configuration size. 
+After that, the TSM loads the task TCB and dispatches the task TCB to a TEC. The TCBs in the 
+command pool are organized into groups. One group of tasks have the same group ID. All tasks 
+with the same group ID must be dispatched into the same core. 
+The TSM pre-loads many TCBs from DDR, handles dependencies of them, and dispatches free 
+tasks to the NPU core if free hardware resource is available. 
+For the dependency check of TCBs, see the Task Synchronization Across Cores/Clusters section in 
+3.5 Synchronization function. 

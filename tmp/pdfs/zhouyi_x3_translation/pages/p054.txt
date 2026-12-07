@@ -1,0 +1,41 @@
+Copyright © 2024 Arm Technology (China) Co., Ltd. All rights reserved.  
+Confidential 
+ Page 54 of 310 
+Arm China Zhouyi X3 NPU Technical Reference Manual Document ID: 7030001_0000_01_en 
+Issue: 01  
+NPU core level functions 
+ 
+  
+3.5 Synchronization function 
+The NPU has four types of mechanism for different grained synchronization as follows: 
+TEC Internal Pipeline Synchronization 
+Synchronization may be required for each TEC internal pipeline. WFE mode 0 can be used for 
+this to avoid internal hazard.  
+TEC Sync Flag Synchronization 
+Synchronization event flags are used by HTS to provide synchronization for asynchronized 
+operation or process. Total 32 parallel synchronization flag bits field will be provided for the view 
+of each TEC. However, only flags 0-30 synchronization flags are used as independent event flags 
+and flag 31 is used as a global synchronization flag to synchronize all events in 0-30, that is, any 
+independent sync event status will reflect over the global flag status.  
+Figure 3-11: Sync flag bit fields 
+ 
+Such synchronization even flag shall be maintained per TEC and the Zhouyi X3 NPU only 
+provides 31 independent sync flags per TEC. 
+Sync event flag status is maintained in a dynamic way. Any read to such status register will not 
+have any blocking effect but just reflect the temporal status. The status definition is as follows:   
+• If the sync flag field value is 0, it means that there is: 
+o No ongoing operation over this sync event flag. 
+o No pending operation that will affect this sync event flag.  
+That is, any operation that has read or write dependency over such flag will not be 
+blocked. 
+• If sync flag field value is 1, it means that there is: 
+o A pending operation which has dependency over such sync event flag. 
+o Such a sync event that has been occupied by an ongoing operation.  
+That is, any operation that has read or write dependency over such flag will be blocked.  
+That is, each sync event flag can be affected by two sync flag conditions: 
+• Occupied condition. The ongoing execution operation that affects the sync flag. After the 
+occupied operation is finished, such condition will be cleared until the next occupied 
+operation. 
+• Pending condition. Pending operations that will affect the sync flag. In this case, the sync flag 
+is considered to be occupied from the following instructions point of view. 
+ 

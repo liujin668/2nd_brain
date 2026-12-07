@@ -1,0 +1,29 @@
+Copyright © 2024 Arm Technology (China) Co., Ltd. All rights reserved.  
+Confidential 
+ Page 23 of 310 
+Arm China Zhouyi X3 NPU Technical Reference Manual Document ID: 7030001_0000_01_en 
+Issue: 01  
+The Zhouyi X3 NPU 
+ 
+  
+2 The Zhouyi X3 NPU 
+This chapter provides an overview of the Zhouyi X3 NPU and its features. 
+2.1 Zhouyi X3 NPU overview 
+The Zhouyi X3 NPU is a domain flexible and highly power efficient processor that is dedicated to 
+Artificial Intelligence (AI), deep learning and various machine learning processing. It provides 
+scalable performance for a wide range of end markets including AI PC, AI mobile, AI car, and 
+other emerging applications.  
+The Zhouyi X3 NPU is optimized for Generative AI (GenAI) application and has many features that 
+are optimized for GenAI operations. In addition to new GenAI applications, the Zhouyi X3 NPU is 
+also optimized for traditional Convolutional Neural Network (CNN) models.  
+The Zhouyi X3 NPU adopts a unified instruction set architecture that supports various standard 
+and specific granularity of operations for AI computation. 
+The following figure shows the processor in a typical system. 
+Figure 2-1: Example processor system  
+ 
+2.2 Features 
+The NPU introduces an extensible multi-cluster and multi-core architecture. Each core provides 
+both general-purpose computing capability and AI-specific processing capability with different 
+processing units.  
+• Task Execution Cell (TEC): 
+o Scalar Processing Unit (SPU) 

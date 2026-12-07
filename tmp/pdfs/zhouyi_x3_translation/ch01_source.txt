@@ -1,0 +1,144 @@
+===== PDF PAGE 19 =====
+Copyright © 2024 Arm Technology (China) Co., Ltd. All rights reserved.  
+Confidential 
+ Page 19 of 310 
+Arm China Zhouyi X3 NPU Technical Reference Manual Document ID: 7030001_0000_01_en 
+Issue: 01  
+Introduction 
+ 
+  
+1 Introduction 
+1.1 Product revision status 
+The rxpy identifier indicates the revision status of the product described in this manual, for 
+example, r1p2, where: 
+rx Identifies the major revision of the product, for example, r1. 
+py Identifies the minor revision or modification status of the product, for example, p2. 
+1.2 Intended audience 
+This manual is for system designers, system integrators, and programmers designing or 
+programming a System-on-Chip (SoC) using an Arm China Zhouyi X3 Neural Processing Unit (NPU). 
+1.3 Conventions 
+The following subsections describe conventions used in Arm China documents. 
+Glossary 
+Arm China uses Arm® Glossary which is a list of terms used in Arm China documentation, 
+together with definitions for those terms. The Arm Glossary does not contain terms that are 
+industry standard unless the Arm differs from the generally accepted meaning. 
+See the Arm Glossary for more information: developer.arm.com/glossary. 
+Typographic conventions 
+ 
+Convention Use 
+italic Citations. 
+bold Interface elements, such as menu names.  
+Signal names.  
+Terms in descriptive lists, where appropriate. 
+monospace Text that you can enter at the keyboard, such as commands, file and program names, and source code. 
+monospace bold Language keywords when used outside example code. 
+monospace underline A permitted abbreviation for a command or option. You can enter the underlined text instead of the full 
+command or option name. 
+<and> Encloses replaceable terms for assembler syntax where they appear in code or code fragments.  
+For example: 
+MRC p15, 0, <Rd>, <CRn>, <CRm>, <Opcode_2> 
+
+===== PDF PAGE 20 =====
+Copyright © 2024 Arm Technology (China) Co., Ltd. All rights reserved.  
+Confidential 
+ Page 20 of 310 
+Arm China Zhouyi X3 NPU Technical Reference Manual Document ID: 7030001_0000_01_en 
+Issue: 01  
+Introduction 
+ 
+  
+Convention Use 
+SMALL CAPITALS Terms that have specific technical meanings, that are defined in the Arm® Glossary. For example, 
+IMPLEMENTATION DEFINED, IMPLEMENTATION SPECIFIC, UNKNOWN, and UNPREDICTABLE. 
+Recommendations. Not following these recommendations might lead to system 
+failure or damage. 
+ 
+ 
+Requirements for the system. Not following these requirements might result in 
+system failure or damage. 
+ 
+ 
+Requirements for the system. Not following these requirements will result in system 
+failure or damage. 
+ 
+ 
+An important piece of information that needs your attention. 
+ 
+ 
+A useful tip that might make it easier, better or faster to perform a task. 
+ 
+ 
+A reminder of something important that relates to the information you are reading. 
+ 
+ 
+Timing diagrams 
+The following figure explains the components used in timing diagrams. Variations, when they 
+occur, have clear labels. You must not assume any timing information that is not explicit in the 
+diagrams. 
+Shaded bus and signal areas are undefined, so the bus or signal can assume any value within the 
+shaded area at that time. The actual level is unimportant and does not affect normal operation. 
+
+
+===== PDF PAGE 21 =====
+Copyright © 2024 Arm Technology (China) Co., Ltd. All rights reserved.  
+Confidential 
+ Page 21 of 310 
+Arm China Zhouyi X3 NPU Technical Reference Manual Document ID: 7030001_0000_01_en 
+Issue: 01  
+Introduction 
+ 
+  
+Figure 1-1: Key to timing diagram conventions 
+ 
+ 
+Signals 
+The signal conventions are: 
+Signal level 
+The level of an asserted signal depends on whether the signal is active-HIGH or active-LOW. 
+Asserted means: 
+• HIGH for active-HIGH signals. 
+• LOW for active-LOW signals. 
+Lowercase n 
+At the start or end of a signal name, n denotes an active-LOW signal. 
+1.4 Additional reading 
+This document contains information that is specific to this product. See the following documents 
+for other relevant information: 
+Table 1-2: Arm China publications 
+Document Name Document ID Confidentiality 
+Arm China Zhouyi X3 NPU Hardware Release Note 7030004 Confidential 
+Arm China Zhouyi X3 NPU Integration and Implementation Manual 7030002 Confidential 
+Table 1-3: Other publications 
+Document ID Document Name 
+- - 
+
+
+===== PDF PAGE 22 =====
+Copyright © 2024 Arm Technology (China) Co., Ltd. All rights reserved.  
+Confidential 
+ Page 22 of 310 
+Arm China Zhouyi X3 NPU Technical Reference Manual Document ID: 7030001_0000_01_en 
+Issue: 01  
+Introduction 
+ 
+  
+1.5 Feedback 
+Arm China welcomes feedback on this product and its documentation. 
+Feedback on this product 
+If you have any comments or suggestions about this product, contact your supplier and give: 
+• The product name. 
+• The product revision or version. 
+• An explanation with as much information as you can provide. Include symptoms and 
+diagnostic procedures if appropriate. 
+Feedback on content 
+Information about how to give feedback on the content. 
+If you have comments on content then send an e-mail to errata@armchina.com. Give: 
+• The title Arm China Zhouyi X3 NPU Technical Reference Manual. 
+• The number 7030001_0000_01_en. 
+• If applicable, the page number(s) to which your comments refer. 
+• A concise explanation of your comments. 
+Arm China also welcomes general suggestions for additions and improvements. 
+Arm China tests its PDFs only in Adobe Acrobat and Acrobat Reader. Arm China 
+cannot guarantee the quality of its documents when used with any other PDF 
+reader. 
+Adobe PDF reader products can be downloaded at http://www.adobe.com. 
+ 

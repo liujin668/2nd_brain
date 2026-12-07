@@ -1,0 +1,54 @@
+Copyright © 2024 Arm Technology (China) Co., Ltd. All rights reserved.  
+Confidential 
+ Page 55 of 310 
+Arm China Zhouyi X3 NPU Technical Reference Manual Document ID: 7030001_0000_01_en 
+Issue: 01  
+NPU core level functions 
+ 
+  
+Any write to the TEC synchronization flag which writes the global flag field as 0 will result in all 
+sync fields as 0 but the subsequent command will not be affected. Other write patterns will not 
+have any effect on the flag field. 
+The following table summarizes the synchronization operations applied to the sync event flags. 
+Table 3-1: Sync flag operations 
+Operation Target Description 
+Command with Read Sync Flag Independent Sync Flag Such command will read the Independent Sync Flag before executing an 
+operation. 
+When there is any other previous unfinished operation which will write such 
+sync flag, the sync flag read operation shall be blocked until the previous sync 
+flag write finishes. That is, if the target sync flag value is 1, the command will 
+be blocked until the value becomes 0. 
+Global Sync Flag Such command will read the Global Sync Flag before executing an operation. 
+When there is any other previous unfinished operation which will write any 
+sync flag, the sync flag read operation shall be blocked until all previous sync 
+flag writes finish. That is, if the global sync flag value is 1, such command will 
+be blocked until the value becomes 0. 
+Command with Write Sync Flag Independent Sync Flag Such command will read the Independent Sync Flag before executing an 
+operation. 
+When there is any other previous unfinished operation which will write such 
+sync flag, the sync flag read operation shall be blocked until previous sync flag 
+write finishes. That is, if the target sync flag value is 1, the command will be 
+blocked until the value becomes 0. 
+After that, such command will write 1 into the independent sync flag to 
+occupy such target sync flag before executing the command. 
+After the execution, the command will write 0 into such sync flag status.   
+Global Sync Flag Such command will read all Sync Flags before executing an operation. 
+When there is any other previous unfinished operation which will write any 
+sync flag, the sync flag read operation shall be blocked until all previous sync 
+flag writes finish. That is, if the global sync flag value is 1, such command will 
+be blocked until the value becomes 0. 
+After that, the command will write 1 into the global sync flag to occupy all the 
+sync flags before executing the command. 
+After the execution, the command will write 0 into the global sync flag status 
+and the values of all independent sync flags shall therefore be 0. 
+WFE (mode 1) Independent Sync Flag Similar to the Read Independent Sync Flag operation, the execution will only 
+proceed when the read synchronization is completed. 
+(The sync flag of HTS is cleared to 0 when AIFF/DMA task is done) 
+Note that the WFE multi-hot bit mask is to allow multiple sync flags. 
+Global Sync Flag Similar to the Read Global Sync Flag operation, the execution will only 
+proceed when the read synchronization is completed. 
+WFE (mode 3) Independent Sync Flag Similar to the Read Independent Sync Flag operation, the execution will only 
+proceed when the read synchronization is completed. 
+(The sync flag of HTS is cleared to 0 when the dispatch of AIFF/DMA cmd is 
+done, before the task is done) 
+Note that the WFE multi-hot bit mask is to allow multiple sync flags. 

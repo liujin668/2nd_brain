@@ -1,0 +1,29 @@
+Copyright © 2024 Arm Technology (China) Co., Ltd. All rights reserved.  
+Confidential 
+ Page 22 of 310 
+Arm China Zhouyi X3 NPU Technical Reference Manual Document ID: 7030001_0000_01_en 
+Issue: 01  
+Introduction 
+ 
+  
+1.5 Feedback 
+Arm China welcomes feedback on this product and its documentation. 
+Feedback on this product 
+If you have any comments or suggestions about this product, contact your supplier and give: 
+• The product name. 
+• The product revision or version. 
+• An explanation with as much information as you can provide. Include symptoms and 
+diagnostic procedures if appropriate. 
+Feedback on content 
+Information about how to give feedback on the content. 
+If you have comments on content then send an e-mail to errata@armchina.com. Give: 
+• The title Arm China Zhouyi X3 NPU Technical Reference Manual. 
+• The number 7030001_0000_01_en. 
+• If applicable, the page number(s) to which your comments refer. 
+• A concise explanation of your comments. 
+Arm China also welcomes general suggestions for additions and improvements. 
+Arm China tests its PDFs only in Adobe Acrobat and Acrobat Reader. Arm China 
+cannot guarantee the quality of its documents when used with any other PDF 
+reader. 
+Adobe PDF reader products can be downloaded at http://www.adobe.com. 
+ 

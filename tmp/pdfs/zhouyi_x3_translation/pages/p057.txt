@@ -1,0 +1,30 @@
+Copyright © 2024 Arm Technology (China) Co., Ltd. All rights reserved.  
+Confidential 
+ Page 57 of 310 
+Arm China Zhouyi X3 NPU Technical Reference Manual Document ID: 7030001_0000_01_en 
+Issue: 01  
+NPU core level functions 
+ 
+  
+DMA instructions are 64-bit instructions, and each instruction must be put in a 64-bit VLIW 
+packet.  
+The following figure shows the DMA instruction encoding. 
+Figure 3-12: DMA instruction encoding 
+ 
+Op_mode: DMA instruction. 
+Rsync: To control the synchronization with TEC Synchronization Sync Flag. 
+Base_ctrl: Shared memory/local memory selection, or external ASID. 
+Ext_base: External ASID. 
+dir: Direction. 
+size: Element size. 
+Rm: Point to the control descriptor (the structure is shown in the following figure).  
+Rn: Point to internal shared memory, local memory, or external memory. 
+Rd: Point to external memory. 
+Descriptors only can be fetched from DDR space. The following figure shows the details of the 
+descriptors.  
+Figure 3-13: DMA control descriptor structure 
+ 
+The DMA supports the following features: 
+• Independent read/write data channels 
+• Byte aligned address 
+• Byte aligned transfer size with the maximum transfer size of 4MB 

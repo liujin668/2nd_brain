@@ -1,0 +1,42 @@
+Copyright © 2024 Arm Technology (China) Co., Ltd. All rights reserved.  
+Confidential 
+ Page 26 of 310 
+Arm China Zhouyi X3 NPU Technical Reference Manual Document ID: 7030001_0000_01_en 
+Issue: 01  
+The Zhouyi X3 NPU 
+ 
+  
+o Support for FP32/FP16/BF16 operations 
+o Support for mix-precision operations: 
+o MMA related operations: qdot (FP16/BF16), acc (FP32) 
+o FMA related operations: mul (FP16/BF16), add (FP32) 
+o Support for Matrix Multiply Accumulation (MMA) with 4:2 weight sparse support in 
+FP16/BF16 
+• Segment Management Unit 
+o 8-segment remapping 
+o ASID fixed to 0 
+o Segment read/write privilege 
+AI Fixed Functions 
+• Matrix-to-Tensor Processing (MTP) 
+o Two MTPs available for independent tasks, batch tasks, or partitioned tasks 
+o PE array structure that consists of 16*16 PEs within each MTP 
+o Each PE supports INT8-DP8, INT16-DP2, and FP16-DP4 
+o Support for FP16 activations and weights 
+o 1-D Winograd F(2,3) for int8*int8 or uint8*int8 
+o Support for NC’HWC32 (8-bit data)/NC’HWC16 (16-bit data) input format 
+o Support for HWC/CHW RGB input format 
+o Direct convolution 
+o Fully Connected (FC) 
+o Dilated convolution with fixed dilated factors 
+o Bypass function 
+o Average Pooling with wide configuration options 
+o Deconvolution 
+o Depthwise convolution with fixed stride 
+o Conv3D 
+o MatMul 
+• Intra-Tensor and Inter-Tensor Processing (ITP) 
+o Two independent ITP cores, each with 16 data lanes 
+o Each data lane consists of M0/M1/E/LUT/OCVT function pipeline 
+o Each ITP core supports both integer and floating-point process 
+o Each ITP core supports up to 2x function pipeline process (loop mode) 
+o Intra-Tensor operation: 

@@ -1,0 +1,40 @@
+Copyright © 2024 Arm Technology (China) Co., Ltd. All rights reserved.  
+Confidential 
+ Page 46 of 310 
+Arm China Zhouyi X3 NPU Technical Reference Manual Document ID: 7030001_0000_01_en 
+Issue: 01  
+NPU core level functions 
+ 
+  
+o [21:16]: The length of a csr_unit configuration 
+o [15:11]: Reserved 
+o [10:0]: The base address of a csr_unit configuration 
+• Some csr_unit sets are shown in char as an example. 
+3.3.2 MTP 
+Up to two MTPs are available for different tasks: 
+• Batch task. Two MTPs share the same weight. 
+• Partition task. Input channel or output channel partition. 
+• Independent task. 
+ 
+The MTP has the following features and restrictions: 
+Input convolution and operation configuration 
+• The input feature map supports up to 4096 (w) x 4096 (h) x 4096 (c).  
+• The input activation width*height*channel is less than 16Mbytes. 
+• The kernel width/height can be 1–13. The X/Y stride is restricted to 1–7 and should be no 
+larger than the kernel width/height. 
+• DC mode, dilated convolution, depthwise convolution, Winograd convolution, deconvolution, 
+RGB mode, FC mode, matmul, average pooling, and bypass mode. 
+• Support for activation per-layer bias compensation. 
+• Support for weight per-channel/per-layer bias compensation (for asymmetric quantization). 
+• Support for down-sample convolution. 
+o Kernel size width and height are equal to 1. 
+o Convolution stride is equal to 1. 
+o Convolution padding size is equal to 0. 
+Output precision 
+• 8-bit accumulation saturated is 32-bit. 
+• 16-bit accumulation saturated is 48-bit and shifts to 32-bit output. 
+• FP32 for floating-point mode. 
+Convolution padding 
+• Different padding sizes (Left/Right/Up/Bottom). 
+• Per-channel and per-layer padding mode. The padding value can be configured. 
+• The padding size can be 0–63. 

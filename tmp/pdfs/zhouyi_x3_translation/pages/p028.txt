@@ -1,0 +1,38 @@
+Copyright © 2024 Arm Technology (China) Co., Ltd. All rights reserved.  
+Confidential 
+ Page 28 of 310 
+Arm China Zhouyi X3 NPU Technical Reference Manual Document ID: 7030001_0000_01_en 
+Issue: 01  
+The Zhouyi X3 NPU 
+ 
+  
+• Various NN data format transformation:  
+o NCHW <-> NHWC 
+o NHWC <-> NC’HWC32 
+o NHWC <-> NC’HWC16 
+• 2D shape transpose under data formats: 
+o NC’HWC32 
+o NC’HWC16 
+o NCHW 
+• Data upsampling 
+• Segment Management Unit on DMA requests 
+o 8-segment remapping 
+o ASIDs remapping 
+o Segment read/write privilege 
+Synchronization 
+• Task synchronization across cores/clusters 
+• Cross-TEC synchronization within the same core  
+• TEC sync flag synchronization 
+• TEC internal pipeline synchronization  
+TrustZone 
+• Support for TrustZone Secure and Non-secure configuration 
+Power aware 
+• Q-Channel power interface protocol 
+• NPU top, cluster-level, and core-level power domains, no register/memory retention 
+Debug and other features 
+• Debug function 
+• Support for NPU IP soft reset 
+2.3 Configuration 
+The NPU has variant configuration versions that you can choose to match your functional 
+requirements. This document only describes the X3-1304MP2 configuration. 
+The following table shows the detailed NPU configuration. 

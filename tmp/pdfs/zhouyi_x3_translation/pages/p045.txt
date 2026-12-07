@@ -1,0 +1,22 @@
+Copyright © 2024 Arm Technology (China) Co., Ltd. All rights reserved.  
+Confidential 
+ Page 45 of 310 
+Arm China Zhouyi X3 NPU Technical Reference Manual Document ID: 7030001_0000_01_en 
+Issue: 01  
+NPU core level functions 
+ 
+  
+Figure 3-8: Parameter descriptors 
+ 
+Parameter descriptors are 256-bit aligned, with a fixed length for each node. 
+Figure 3-9: Control descriptors 
+ 
+Control descriptors are 256-bit aligned, with a variable length for each node.  
+• EOF(End-of-Node): 0x81   
+• NOE(None-End-of-Node): 0x18 
+• Next_desc_addr: Points to the next descriptor node. 
+• Next_desc_length: The length of the next descriptor node (number of 256 bits). 
+• Cur_desc_length: The length of the current descriptor node (number of 256 bits). 
+• Loop cfg: The loop times of the current descriptor node. 
+• csr_unit:  
+o [31:22]: Reserved 

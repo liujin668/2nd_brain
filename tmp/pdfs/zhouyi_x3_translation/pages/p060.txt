@@ -1,0 +1,27 @@
+Copyright © 2024 Arm Technology (China) Co., Ltd. All rights reserved.  
+Confidential 
+ Page 60 of 310 
+Arm China Zhouyi X3 NPU Technical Reference Manual Document ID: 7030001_0000_01_en 
+Issue: 01  
+NPU top-level functions 
+ 
+  
+4 NPU top-level functions 
+This chapter describes the top-level functions of the Zhouyi X3 NPU. 
+4.1 Task scheduler 
+The task scheduler contains a set of hardware components which receive commands from the 
+host and dispatch tasks to the NPU execution units. It is a three-level scheduler, including Task 
+Scheduling Manager (TSM), Top Task Scheduler (TTS), and TEC Task Manager (TTM). They 
+cooperate to schedule the cluster, NPU core, and TECs to execute tasks. 
+Figure 4-1: Task scheduler structure 
+ 
+The host arranges tasks in Task Configuration Block (TCB) chain mode. When the host CPU puts a 
+TCB in the command pool in DDR, it will configure the NPU top TSM registers to kick off the 
+NPU and wait for interrupts to check the return status. 
+Each command is given with different QoS attributes to affect scheduling of the command within 
+the same command pool. Such scheduling over a high QoS command does not interrupt existing 
+running commands but waits for available resources to be scheduled in the command pool.   
+TSM 
+The TSM is on the NPU top. It receives commands from the host CPU and maintains the 
+command pool status. The TSM fetches TCBs from DDR, configures cluster registers, and sends 
+commands to the TTS which is in each NPU cluster and the TTM which is in each NPU core.  

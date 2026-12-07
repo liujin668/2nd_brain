@@ -1,0 +1,40 @@
+Copyright © 2024 Arm Technology (China) Co., Ltd. All rights reserved.  
+Confidential 
+ Page 48 of 310 
+Arm China Zhouyi X3 NPU Technical Reference Manual Document ID: 7030001_0000_01_en 
+Issue: 01  
+NPU core level functions 
+ 
+  
+Average pooling 
+• With the dilated factor, the stride must be 1. 
+Fully-connected layers 
+• The input channel is less than 65536. 
+• The output channel is less than 16384. 
+Conv3D 
+•  The depth can be 1–1024. 
+MatMul 
+• Support for precision of activation and kernel (ACT * WT): 
+o (signed/unsigned) INT8 * (signed/unsigned) INT8. 
+o (signed/unsigned) INT16 * (signed/unsigned) INT16. 
+o FP16 * FP16. 
+• Support for matrix multiplication with the MN x NK and MN x KN formats. 
+• For MN/NK/KN, the first variable is the row of the matrix, and the second variable is the 
+column of the matrix. 
+• The ranges of M/N/K are all 1–4096. 
+3.3.3 ITP 
+The ITP supports the following functions: 
+• Processing the signal data element operations after MTP processing. 
+• Two independent ITP cores with 16 data lanes per core. 
+• Supported operators: 
+o ReLU 
+o PReLU 
+o Leaky ReLU 
+o Clip (Clamp) 
+o Non-Linear Formula 
+o Bias 
+o Per_data/Per_surface ADD/SUB/MUL 
+o Square 
+o Per_channel/Per_layer ADD/SUB/MUL 
+o Surface/Channel Reduction 
+o The div/recp/sqrt/rsqrt operation after reduction 

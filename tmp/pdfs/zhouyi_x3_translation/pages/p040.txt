@@ -1,0 +1,44 @@
+Copyright © 2024 Arm Technology (China) Co., Ltd. All rights reserved.  
+Confidential 
+ Page 40 of 310 
+Arm China Zhouyi X3 NPU Technical Reference Manual Document ID: 7030001_0000_01_en 
+Issue: 01  
+NPU core level functions 
+ 
+  
+Figure 3-4: P register data structure 
+ 
+Merge mode in some special cases: 
+Figure 3-5: Special merge mode 
+ 
+3.2.5 Floating-point Processing Unit 
+The Floating-point Processing Unit (FPU) is one of the execution units to provide both scalar 
+floating-point and vector floating-point computing capabilities. Although considered as a separate 
+executing unit, the FPU shares the same register file with the vector register file.  
+The FPU supports three data formats: 
+• Single precision (FP32) 
+• Half precision floating point (FP16) 
+• Brain floating point (BF16) 
+ 
+The supported operations include: 
+• Arithmetic operations 
+• Move operations 
+• Conversion operations 
+• Compare operations 
+• Matrix Multiply with/without sparse support 
+• Mixed Precision Fused-Multiply-Add (FMA) operations 
+• Special function operations such as division, reciprocal, square-root, and reciprocal square-
+root 
+• Miscellaneous operations such as class, min, and max 
+3.2.6 Load Store Unit 
+The Load Store Unit (LSU) is responsible for all load/store type instructions including scalar and 
+vector. It has dual issue capability with one dedicated load instruction unit and one load-store 
+PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP
+PxPxPxPxPxPxPxPxPxPxPxPxPxPxPxPx
+PxxxPxxxPxxxPxxxPxxxPxxxPxxxPxxx
+Byte
+Halfword
+Word
+Zero/Merge Mode
+PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPWord/Halfword/Byte
+Special Merge Mode

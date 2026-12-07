@@ -1,0 +1,40 @@
+Copyright © 2024 Arm Technology (China) Co., Ltd. All rights reserved.  
+Confidential 
+ Page 43 of 310 
+Arm China Zhouyi X3 NPU Technical Reference Manual Document ID: 7030001_0000_01_en 
+Issue: 01  
+NPU core level functions 
+ 
+  
+• Four logic banks 
+• Support for requests of up to four TECs. Each TEC has an individual interface. 
+• Global flush 
+• Warmup prefetch 
+• Support for cache operations instruction for prefetch 
+• Support for disabling the cache function 
+• Support for read data out-of-order 
+• Support for read data interleave 
+• Support for read response error 
+The accessible memory hierarchy includes: 
+• Uncacheable DDR space 
+• Cacheable DDR space 
+3.3 AI Fixed Functions 
+The NPU Fixed Functions are a set of hardware accelerator functions. Each of these functions is 
+expected to perform a specific function needed by AI operations.  
+By default, there are three types of fixed functions: 
+• Matrix-to-Tensor Processing (MTP)—MTP produces tensor by matrix functions such as 
+convolution, fully-connected and average pooling. The Zhouyi X3 NPU has twin MTP 
+structure. MTP_0 and MTP_1 can be responsible for independent tasks, portioned tasks, or 
+batch tasks. 
+• Intra-Tensor and Inter-Tensor Processing (ITP)—ITP executes intra-tensor and inter-tensor 
+operations.  
+• Planar-to-Tensor Processing (PTP)—PTP produces tensor by planar functions such as pooling. 
+ 
+The AIFF unit works as a virtual hardware resource for all TECs.  
+An AIFF request starts as an instruction by a TEC. AIFF requests in the same TEC work as 
+asynchronized instructions and sync flags need to be used to maintain the asynchronized 
+instruction order. 
+3.3.1 AIFF instructions 
+AIFF instructions are 64-bit instructions, and each instruction must be put in a 64-bit VLIW 
+packet. 
+The following figure shows the AIFF instruction encoding. 

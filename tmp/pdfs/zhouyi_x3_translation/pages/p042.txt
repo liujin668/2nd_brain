@@ -1,0 +1,41 @@
+Copyright © 2024 Arm Technology (China) Co., Ltd. All rights reserved.  
+Confidential 
+ Page 42 of 310 
+Arm China Zhouyi X3 NPU Technical Reference Manual Document ID: 7030001_0000_01_en 
+Issue: 01  
+NPU core level functions 
+ 
+  
+• Data coherence that follows the ACE cache coherence (MESI) protocol 
+• 256b width ACE interface 
+• 512b width AXI interface 
+• Utilization of the pseudo LRUM cache-replacement policy  
+• Support for the writeback policy 
+• Inclusive for TEC data buffer 
+• Low latency to refill TEC data buffer 
+• Hardware cache flush 
+• Different kinds of cache maintenance operations 
+• Command dispatch for AIFF/DMA instructions 
+• Support for disabling the cache function 
+3.2.9 L0 instruction cache 
+L0 I-Cache is the unique instruction cache unit inside each TEC. It handles instruction fetch requests and 
+returns instructions to the fetch unit upon cache hit. If there is a cache miss, the request is forwarded to 
+the L1 I-Cache to refill the corresponding cache line. 
+The features include: 
+• 8KB cache size 
+• 256B cache line 
+• 4-way set-associative 
+• Four logic banks 
+• Auto prefetch 
+• Global flush 
+• Support for disabling the cache function 
+• Support for fetch cancel when branch prediction fails 
+3.2.10 L1 instruction cache 
+The NPU L1 instruction cache is shared by all TECs inside a core. Each TEC requests instructions 
+separately. If a request hits in the instruction cache, it can fetch instructions directly and return to 
+the fetch unit. Otherwise, it should request instructions from external memory and write back to 
+the instruction cache, and then return the instructions to the fetch unit. 
+The features include: 
+• 64KB cache size 
+• 256B cache line 
+• 4-way set-associative  

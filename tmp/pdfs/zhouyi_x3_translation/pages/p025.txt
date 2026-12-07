@@ -1,0 +1,42 @@
+Copyright © 2024 Arm Technology (China) Co., Ltd. All rights reserved.  
+Confidential 
+ Page 25 of 310 
+Arm China Zhouyi X3 NPU Technical Reference Manual Document ID: 7030001_0000_01_en 
+Issue: 01  
+The Zhouyi X3 NPU 
+ 
+  
+• In-order issue pipeline 
+• Two 256-bit SIMD data lanes 
+• Vector processing capability per TEC: 
+o INT8: 64 Multiply-Accumulate (MAC) 
+o INT16: 32 MAC 
+o FP16/BF16: 64 Fused Multiply-Accumulate (FMA) 
+o FP32: 16 FMA 
+• Independent instruction fetching in a TEC through L0 instruction cache 
+• Independent instruction fetching in multiple TECs through unified L1 instruction cache 
+• Unified DMA and AIFF command channel 
+• Unified Load Store Unit (LSU) for both scalar and vector, all memory hierarchy 
+• Register files per TEC: 
+o 32 x 32-bit scalar register (Rn, Rm, Rd, Rdn) 
+o 32 x 256-bit tensor vector register (Tn, Tm, Td, Tdn).  
+o 8 x 32-bit predication register (Pg, Pn, Pm, Pd, Pdn). 
+o 32 x 32-bit floating-point register (Fn, Fm, Fd, Fdn) integrated with vector register’s low 
+32-bit. 
+TEC general-purpose functions 
+• Scalar Processing Unit (SPU) 
+o Support for 32-bit scalar operations 
+o Support for control flow instructions 
+• Vector Processing Engine (VPE) 
+o Support for signed/unsigned int8/int16/int32 vector operations 
+o Vector engine to support merge mode predication by default 
+o Additional copy instruction to move TEC register values to scalar registers 
+o Support for predication vector operations 
+• Load Store Unit (LSU) 
+o Load/Store operation access to all memory hierarchy 
+o Support for misaligned load/store 
+o Support for non-blocking load/store 
+o Support for Contiguous/Stride load/store 
+o Support for Gather-load/Scatter-store 
+• Floating-point Processing Unit (FPU) 
+o Scalar/Vector floating-point pipeline integrated into the vector pipeline 

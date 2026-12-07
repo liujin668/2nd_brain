@@ -1,0 +1,44 @@
+Copyright © 2024 Arm Technology (China) Co., Ltd. All rights reserved.  
+Confidential 
+ Page 64 of 310 
+Arm China Zhouyi X3 NPU Technical Reference Manual Document ID: 7030001_0000_01_en 
+Issue: 01  
+Memory map 
+ 
+  
+region. The segment remap regions are accessible for all units in the NPU core. Access to a 
+segment remap region is defined as non-cacheable, which means that the cacheable 
+coherency shall be maintained by software. 
+• Shared Memory (per core) 
+Shared Memory acts as a sharable memory buffer for all requests inside a core. That is, TEC, 
+GDMA, and AIFF can all have access to it. 
+• Local Memory (per TEC)  
+Local Memory acts as an exclusive internal memory buffer for each TEC. The TEC uses the 
+address region to access the exclusive region of each TEC. If GDMA is using this address 
+region, the asynchronized units use the local memory of the instruction related source TEC 
+for access.  
+• Core MMR 
+Address region for core memory map register control. 
+5.4 Address space extension 
+The Zhouyi architecture is mainly for 32-bit systems while the NPU provides more than 32-bit 
+addressing mechanism. The NPU can provide different address space settings for pre-defined 
+address space attributes.  
+The following table shows different ASID address space attributes. 
+Table 5-1: ASID usage 
+ASID Accessible module Description 
+0 TEC, AIFF, GDMA Working region with 3.5GB cacheable and non-cacheable region. 
+This region is for all NPU working required requests including instructions, intermediate activations, 
+descriptors, and temporal buffer usage.  
+1 AIFF, GDMA Weight and parameter with up to 3.5GB non-cacheable region. 
+This region is mainly for NPU required weight and parameter. The host can set this region as read-only 
+to protect from NPU write access. 
+2 AIFF, GDMA External input region with up to 3.5GB non-cacheable region. 
+This region is mainly for NPU RAW input data and can be shared by non-NPU units. The host can set 
+this region as read-only to protect from NPU write access. 
+3 AIFF, GDMA External output region with up to 3.5GB non-cacheable region. 
+This region is mainly for NPU result output data. The host can set this region as write-only to protect 
+from NPU read access. 
+ 
+The NPU supports the address space extension. With this extension, an extra level physical 
+address translation is performed based on ASIDs.  
+The following figure shows an example of ASX address translation.   

@@ -1,0 +1,42 @@
+Copyright © 2024 Arm Technology (China) Co., Ltd. All rights reserved.  
+Confidential 
+ Page 27 of 310 
+Arm China Zhouyi X3 NPU Technical Reference Manual Document ID: 7030001_0000_01_en 
+Issue: 01  
+The Zhouyi X3 NPU 
+ 
+  
+o Batch Normalization 
+o Bias Addition and Subtraction 
+o Elementwise Addition and Subtraction 
+o ReLU/PReLU/Leaky ReLU 
+o Programmable LUT function (Non-Linear Function) 
+o Max/Sum reduction in the surface/channel dimension 
+o SFU operations (DIV/RCP/SQRT/RSQRT) after reduction 
+o Nearest/Bilinear Interpolation 
+o Inter-Tensor operation: 
+o Input tensor merging with addition 
+o Input tensor concatenation 
+• Planar-to-Tenor Processing (PTP) 
+o Max/Min/Average Pooling 
+o ROI pooling 
+o Depth reduction pooling 
+• Unified Buffer (UnB) 
+o Support for consumer prefetch, read, and write 
+o Support for ITP per-data/per-surface auto-prefetch 
+o Direct request to external memory 
+o Dedicated uDMA to support prefetch or direct write-out for context switch 
+• Write Buffer (WrB) 
+o Two write result collections 
+o Dedicated wDMA for output activation output 
+o Data format transformation 
+• Segment Management Unit on AIFF requests 
+o 8-segment remapping 
+o ASIDs remapping 
+o Segment read/write privilege 
+• Decompression 
+o Weight Sparse Inflight Decompression 
+DMA 
+• 2D/3D data movement 
+• Immediate movement 
+• Direct data movement 

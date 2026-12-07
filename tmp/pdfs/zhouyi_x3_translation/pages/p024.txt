@@ -1,0 +1,44 @@
+Copyright © 2024 Arm Technology (China) Co., Ltd. All rights reserved.  
+Confidential 
+ Page 24 of 310 
+Arm China Zhouyi X3 NPU Technical Reference Manual Document ID: 7030001_0000_01_en 
+Issue: 01  
+The Zhouyi X3 NPU 
+ 
+  
+o Vector/Tensor Processing Engine (VPE) 
+o Floating-point Processing Unit (FPU) 
+• AI Fixed Function (AIFF) accelerator  
+ 
+The SPU is mainly responsible for handling control flow instructions and integer scalar 
+instructions. The VPE is mainly responsible for handling the vector and tensor instruction set. The 
+FPU is mainly responsible for handling the float-point scalar and vector instructions. The AIFF is a 
+highly configurable accelerator for neural network fixed functions. There is also a smart Global 
+Direct Memory Access (GDMA) to handle data movement from and to the NPU. 
+The flexible function processor includes the following features:  
+Multi-Cluster (MC) and Multi-Core (MP) 
+• An NPU chip can contain multiple clusters. 
+o For Zhouyi NPU X3-1304MP2, the number of clusters is 1. 
+• Each cluster consists of multiple cores.  
+o For Zhouyi NPU X3-1304MP2, the number of cores is 2. 
+• Each core consists of multiple Task Execution Cells (TECs) and AI Fixed Function accelerators 
+(AIFFs).  
+o For Zhouyi NPU X3-1304MP2, the number of TECs per core is 4. 
+o For Zhouyi NPU X3-1304MP2, the number of AIFFs per core is 2. 
+• Common host interface to serve task control and scheduling. 
+Memory hierarchy 
+• Unified memory addressing except Local Memory (LM) in each TEC. 
+• Independent L0 instruction cache per TEC and shared L1 instruction cache across multiple 
+TECs within the same core. 
+• Independent data buffer per TEC and shared L1 data cache across multiple TECs within the 
+same core. 
+• Exclusively accessed Local Memory (LM) for each TEC.  
+• Shared Memory (SM) for TECs and AIFFs within the same core.  
+• Scratchpad Global Memory (GM) for cores within the same cluster. 
+• L2 cache for caching weight data within the same cluster. 
+• All function units have direct access to external memory.  
+TEC overall functionality 
+• A Reduced Instruction Set Computer (RISC) based Very Long Instruction Word (VLIW) 
+architecture with four instruction slots, containing both scalar and vector/tensor processing 
+instructions. 
+• 4-slot 128b/2-slot 64b/1-slot 64b variant instruction packet length 

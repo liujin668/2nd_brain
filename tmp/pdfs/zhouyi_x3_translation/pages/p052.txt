@@ -1,0 +1,32 @@
+Copyright © 2024 Arm Technology (China) Co., Ltd. All rights reserved.  
+Confidential 
+ Page 52 of 310 
+Arm China Zhouyi X3 NPU Technical Reference Manual Document ID: 7030001_0000_01_en 
+Issue: 01  
+NPU core level functions 
+ 
+  
+• The maximum region number is 256. 
+• 16 bits signed scale value and 6 bits shift number are used for 8-bit/16-bit mode, and fp16 
+scale value is used for floating-point mode in average ROI pooling. 
+• The input feature map supports up to 4096 (w) x 4096 (h) x 4096 (c).  
+• Input/output activation can be:   
+o sint8/uint8 (8-bit mode).  
+o sint16/uint16 (16-bit mode). 
+o sint16/uint16 (16-bit mode) inflight converted from FP16/BF16.  
+o fp16 (floating-point mode). 
+• Channel alignment to 1 for int8/int16/fp16 formats. 
+Depth reduction pooling 
+• The input feature map supports up to 4096 (w) x 4096 (h) x 4096 (c).  
+• Max/Min/Average pooling. 
+• The depth size can be 2–8. 
+3.3.5 Weight Compression Format 
+The weight compress algorithm is based on 4-bit data compression and then expanded to 8-bit 
+data compression.  
+3.4 Segment Management Unit 
+The Segment Management Unit is designed to re-map the virtual (linear) address to another 
+virtual address. The Segment Management Unit reuses the dedicated segment input regions. 
+These regions are accessible to all units in the NPU core. Access to the segment remap region is 
+defined as non-cacheable, which means that cacheable coherency must be maintained by 
+software. 
+The following figure shows a memory view of the address. 

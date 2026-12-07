@@ -1,0 +1,42 @@
+Copyright © 2024 Arm Technology (China) Co., Ltd. All rights reserved.  
+Confidential 
+ Page 31 of 310 
+Arm China Zhouyi X3 NPU Technical Reference Manual Document ID: 7030001_0000_01_en 
+Issue: 01  
+The Zhouyi X3 NPU 
+ 
+  
+2.4.3 Inside an NPU Cluster 
+NPU core 
+The NPU consists of processing units for allocated host task execution. All NPU cores share 
+global contexts including global memory and cluster Memory Mapping Register (MMR) space. Each 
+core has dedicated shared memory for internal sharing. 
+Global Memory 
+Global Memory (GM) works as scratchpad memory for all NPU cores inside a cluster. GM has the 
+remapping function so that it can remap into the host pre-set address region.  
+GM can work as many pages which are dynamically allocated by the TSM. 
+GM has synchronization functions, which can synchronize data from external memory to GM 
+buffer. 
+GDMA is used to synchronize data from GM buffer to external memory. 
+L2 cache 
+L2 cache is a distributed read-only cache for caching weight data. It is maintained by the TSM 
+from software TCB. 
+2.4.4 Inside an NPU Core 
+Task Execution Cell 
+A Task Execution Cell (TEC) consists of scalar and vector processing units. Programs start from 
+each TEC, different TECs point at the same start PC, and each TEC has independent PC for 
+program execution. Each TEC has exclusive local memory for access.  
+TECs are treated as independent processing threads over different data objects. Each TEC can 
+start an independent command instruction to an asynchronized function unit, such as AIFF and 
+DMA. Such command instruction execution shares the same memory setting as the core.  
+Local Memory 
+Local Memory (LM) is for each TEC to access exclusive data. It can be accessed via load/store 
+instructions and DMA instructions from its associated TEC. 
+Global Direct Memory Access 
+Each TEC can send requests from the TEC to the Global Direct Memory Access (GDMA) unit 
+individually. The GDMA unit is responsible for data movement across different memory space. 
+GDMA accepts different requests from TECs and returns execution results and status to the 
+corresponding TEC.  
+Shared memory 
+Shared memory works for all TECs inside a core. Shared memory has a fixed address entry for all 
+TECs and asynchronized units to access. 

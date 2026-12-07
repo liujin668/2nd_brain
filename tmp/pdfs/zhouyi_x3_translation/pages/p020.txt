@@ -1,0 +1,38 @@
+Copyright © 2024 Arm Technology (China) Co., Ltd. All rights reserved.  
+Confidential 
+ Page 20 of 310 
+Arm China Zhouyi X3 NPU Technical Reference Manual Document ID: 7030001_0000_01_en 
+Issue: 01  
+Introduction 
+ 
+  
+Convention Use 
+SMALL CAPITALS Terms that have specific technical meanings, that are defined in the Arm® Glossary. For example, 
+IMPLEMENTATION DEFINED, IMPLEMENTATION SPECIFIC, UNKNOWN, and UNPREDICTABLE. 
+Recommendations. Not following these recommendations might lead to system 
+failure or damage. 
+ 
+ 
+Requirements for the system. Not following these requirements might result in 
+system failure or damage. 
+ 
+ 
+Requirements for the system. Not following these requirements will result in system 
+failure or damage. 
+ 
+ 
+An important piece of information that needs your attention. 
+ 
+ 
+A useful tip that might make it easier, better or faster to perform a task. 
+ 
+ 
+A reminder of something important that relates to the information you are reading. 
+ 
+ 
+Timing diagrams 
+The following figure explains the components used in timing diagrams. Variations, when they 
+occur, have clear labels. You must not assume any timing information that is not explicit in the 
+diagrams. 
+Shaded bus and signal areas are undefined, so the bus or signal can assume any value within the 
+shaded area at that time. The actual level is unimportant and does not affect normal operation. 

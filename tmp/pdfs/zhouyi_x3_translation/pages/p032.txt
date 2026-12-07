@@ -1,0 +1,42 @@
+Copyright © 2024 Arm Technology (China) Co., Ltd. All rights reserved.  
+Confidential 
+ Page 32 of 310 
+Arm China Zhouyi X3 NPU Technical Reference Manual Document ID: 7030001_0000_01_en 
+Issue: 01  
+The Zhouyi X3 NPU 
+ 
+  
+L1 Data Cache 
+L1 D-Cache is the shared data cache for all TECs inside a core. It enables multiple TECs to fetch 
+data at the same time, and it also serves AIFF/DMA instruction dispatch. 
+L0 Instruction Cache 
+L0 I-Cache is the unique instruction cache unit inside each TEC. It handles instruction fetch 
+requests and returns instructions to the fetch unit upon cache hit. If there is a cache miss, the 
+request is forwarded to the L1 I-Cache to refill the corresponding cache line. 
+L1 Instruction Cache 
+L1 I-Cache is the instruction cache unit. It fetches instructions for the fetch unit. It enables 
+multiple TECs to fetch requests at the same time and returns instructions to the fetch unit. The 
+instructions are from either I-Cache memory or external memory. 
+AI Fixed Function  
+AI Fixed Function (AIFF) works as a major fixed operation accelerated data processing unit. AIFF 
+can accept different requests from TECs and return execution results and status to the 
+corresponding TEC.   
+2.4.5 Power domains  
+The Zhouyi X3 NPU supports four power domains: 
+• Top power domain 
+• Cluster 0 power domain 
+• Core 0 power domain in cluster 0 
+• Core 1 power domain in cluster 0  
+The following table describes the power domains that the Zhouyi X3 NPU supports. 
+Table 2-2: Power domain description 
+Power domain Description 
+Top power domain This domain is the top-level power domain of the NPU. The top power domain must be the first to 
+power up and the last to power down. 
+Cluster 0 power domain  This domain is the cluster-level power domain. 
+Core <n> power domain In a cluster with multiple cores, there is one core <n> power domain per core, where n is the core 
+instance number. Each core power domain can be powered up or down separately. 
+The Power Management Unit (PMU) is responsible for communicating with the SoC system to 
+manage the NPU power domains. 
+The Zhouyi X3 NPU supports three types of clock domains:  
+• System clock domains 
+o Top clock domain 

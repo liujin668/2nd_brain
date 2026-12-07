@@ -1,0 +1,43 @@
+Copyright © 2024 Arm Technology (China) Co., Ltd. All rights reserved.  
+Confidential 
+ Page 49 of 310 
+Arm China Zhouyi X3 NPU Technical Reference Manual Document ID: 7030001_0000_01_en 
+Issue: 01  
+NPU core level functions 
+ 
+  
+o Nearest/Bilinear Interpolation 
+• Activation supports up to 4k (C, H, W max values are all 4096). 
+• Any channel aligns (for interpolation, normal mode, and reduction). 
+• Input data format: 
+o Support for signed/unsigned 8-bit or 16-bit input at MTP and conversion into int32/fp32 
+for ITP 
+o Support for fp16 input at MTP and conversion into fp32 for ITP 
+• Output data format: 
+o Support for signed/unsigned 16-bit or 8-bit or signed 32-bit data 
+o Support for fp16/fp32 
+• Support for both integer and floating-point process:   
+o Signed 32-bit integer based in integer mode. 
+o FP32 based in floating-point mode. 
+• Each ITP core supports internal loop. 
+• Each ITP core supports LUT and E swap. 
+Each ITP core supports M0/M1/E/LUT/OCVT function pipeline, and each pipeline can be 
+bypassed partially or entirely: 
+M0 and M1 pipe 
+• Support for ALU (M0_alu, M1_alu) for bias addition/subtraction or max/min with per-
+layer and per-channel parameters. 
+• Support for multiplication (M0_mul, M1_mul) with per-layer and per-channel 
+parameters. 
+• Support for ReLU, PreLU, and Leaky ReLU. 
+• Signed int8/int16/int32 per-layer and per-channel parameter data format for M0/M1 
+pipe in integer mode. 
+• FP32 parameter data format for M0/M1 pipe in floating-point mode. 
+• M0/M1_alu and M0/M1_mul have the bypass option. 
+E pipe 
+• Support for ALU (E_alu) for add/sub/max/min operations with per-layer/per-
+channel/per-data/per-surface parameters. 
+• Support for multiplication (E_mul) with per-layer/per-channel/per-data/per-surface 
+parameters. 
+• Support for square operations by E_mul. 
+• Support for ReLU, PreLU, and Leaky Relu. 
+• Support for the up/down clamp function with per-layer parameters. 
