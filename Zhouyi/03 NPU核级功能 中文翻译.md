@@ -64,16 +64,16 @@ Zhouyi X3 NPU 支持 Zhouyi v3.1 架构和指令集。该架构和指令集支�
 
 图中的指令组及槽位分配译写如下。`NOP` 表示空操作；`MISC_0` 和 `MISC_1` 保留原图标识。
 
-| 指令包 | 槽位 | 指令组 |
-| --- | --- | --- |
-| 128 位 | SLOT3 | LOAD（加载）；Pred Manipulation（谓词操作）；Cross Movement（交叉传送）；NOP |
-| 128 位 | SLOT2 | STORE（存储）；MISC_1（杂项 1）；SPECIAL FUNCTION（特殊功能）；NOP |
-| 128 位 | SLOT1 | Arithmetic（算术）；MISC_0（杂项 0）；Compare（比较）；NOP |
-| 128 位 | SLOT0 | Arithmetic（算术）；Control（控制）；Compare（比较）；NOP |
-| 64 位，图中上方分组 | SLOT1 | Arithmetic（算术）；MISC_0（杂项 0）；Compare（比较）；NOP |
-| 64 位，图中上方分组 | SLOT0 | Arithmetic（算术）；Control（控制）；Compare（比较）；NOP |
+| 指令包         | 槽位    | 指令组                                                       |
+| ----------- | ----- | --------------------------------------------------------- |
+| 128 位       | SLOT3 | LOAD（加载）；Pred Manipulation（谓词操作）；Cross Movement（交叉传送）；NOP |
+| 128 位       | SLOT2 | STORE（存储）；MISC_1（杂项 1）；SPECIAL FUNCTION（特殊功能）；NOP         |
+| 128 位       | SLOT1 | Arithmetic（算术）；MISC_0（杂项 0）；Compare（比较）；NOP               |
+| 128 位       | SLOT0 | Arithmetic（算术）；Control（控制）；Compare（比较）；NOP                |
+| 64 位，图中上方分组 | SLOT1 | Arithmetic（算术）；MISC_0（杂项 0）；Compare（比较）；NOP               |
+| 64 位，图中上方分组 | SLOT0 | Arithmetic（算术）；Control（控制）；Compare（比较）；NOP                |
 | 64 位，图中下方分组 | SLOT1 | LOAD（加载）；Pred Manipulation（谓词操作）；Cross Movement（交叉传送）；NOP |
-| 64 位，图中下方分组 | SLOT0 | STORE（存储）；MISC_1（杂项 1）；SPECIAL FUNCTION（特殊功能）；NOP |
+| 64 位，图中下方分组 | SLOT0 | STORE（存储）；MISC_1（杂项 1）；SPECIAL FUNCTION（特殊功能）；NOP         |
 
 Zhouyi X3 NPU 还支持面向 GDMA、AIFF 等异步执行单元的 Zhouyi v3.1 长指令。Zhouyi v3.1 指令仅支持在 64 位指令包中使用长指令，即一个 VLIW 指令包中只允许有一条长指令。不支持在 128 位 VLIW 指令包中使用长指令。
 
