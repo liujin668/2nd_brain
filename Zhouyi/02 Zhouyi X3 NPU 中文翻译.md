@@ -283,31 +283,31 @@ Zhouyi X3 NPU 可以配置为单核、多核或多集群。默认情况下，它
 
 图中文字对照（保留实例名和缩写）：
 
-| 原文 | 中文 |
-| --- | --- |
-| NPU | NPU |
-| NPU_Cluster_0 | NPU 集群 0（实例名 `NPU_Cluster_0`） |
-| NPU_core_0 / NPU_core_1 | NPU 核 0 / NPU 核 1（实例名原样保留） |
-| HOST | 主机 |
-| Task Scheduling Manager | 任务调度管理器 |
-| Scalar + Vector | 标量 + 向量 |
+| 原文                            | 中文                            |
+| ----------------------------- | ----------------------------- |
+| NPU                           | NPU                           |
+| NPU_Cluster_0                 | NPU 集群 0（实例名 `NPU_Cluster_0`） |
+| NPU_core_0 / NPU_core_1       | NPU 核 0 / NPU 核 1（实例名原样保留）    |
+| HOST                          | 主机                            |
+| Task Scheduling Manager       | 任务调度管理器                       |
+| Scalar + Vector               | 标量 + 向量                       |
 | TEC_0 / TEC_1 / TEC_2 / TEC_3 | 任务执行单元 0 / 1 / 2 / 3（实例名原样保留） |
-| L0 D-Cache | L0 数据缓存 |
-| L0 I-Cache | L0 指令缓存 |
-| Local Memory | 本地存储器 |
-| Heterogeneous Task Scheduler | 异构任务调度器 |
-| GDMA | 全局直接存储器访问单元（GDMA） |
-| AIFF_0 / AIFF_1 | AI 固定功能单元 0 / 1（实例名原样保留） |
-| L1 Instruction Cache | L1 指令缓存 |
-| L1 Data Cache | L1 数据缓存 |
-| Shared Memory | 共享存储器 |
-| ScratchPad GM | 暂存式全局存储器 |
-| L2 Data Cache | L2 数据缓存 |
-| Debug | 调试 |
-| PMU | 电源管理单元（PMU） |
-| System MMU | 系统 MMU |
-| SMMU | SMMU |
-| 3rd Party IP | 第三方 IP |
+| L0 D-Cache                    | L0 数据缓存                       |
+| L0 I-Cache                    | L0 指令缓存                       |
+| Local Memory                  | 本地存储器                         |
+| Heterogeneous Task Scheduler  | 异构任务调度器                       |
+| GDMA                          | 全局直接存储器访问单元（GDMA）             |
+| AIFF_0 / AIFF_1               | AI 固定功能单元 0 / 1（实例名原样保留）      |
+| L1 Instruction Cache          | L1 指令缓存                       |
+| L1 Data Cache                 | L1 数据缓存                       |
+| Shared Memory                 | 共享存储器                         |
+| ScratchPad GM                 | 暂存式全局存储器                      |
+| L2 Data Cache                 | L2 数据缓存                       |
+| Debug                         | 调试                            |
+| PMU                           | 电源管理单元（PMU）                   |
+| System MMU                    | 系统 MMU                        |
+| SMMU                          | SMMU                          |
+| 3rd Party IP                  | 第三方 IP                        |
 
 ### 2.4.2 顶层组成部分
 
