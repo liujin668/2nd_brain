@@ -24,18 +24,18 @@ created: 2026-12-07
 
 ![[Zhouyi/assets/p060.png]]
 
-| 图中标注 | 中文 |
-|---|---|
-| Ext NOC | 外部片上网络 |
-| DDR | DDR 存储器 |
-| Integration example | 集成示例 |
-| host | 主机 |
-| Sys CSR / TSM | 系统控制与状态寄存器 / 任务调度管理器 |
-| Cluster 0 | 集群0 |
-| Cluster CSR / TTS | 集群控制与状态寄存器 / 顶层任务调度器 |
-| xbar | 交叉开关 |
-| CSR / TTM | 控制与状态寄存器 / TEC 任务管理器 |
-| AIPU Core 0 / AIPU Core 1 | AIPU 核0 / AIPU 核1 |
+| 图中标注                      | 中文                   |
+| ------------------------- | -------------------- |
+| Ext NOC                   | 外部片上网络               |
+| DDR                       | DDR 存储器              |
+| Integration example       | 集成示例                 |
+| host                      | 主机                   |
+| Sys CSR / TSM             | 系统控制与状态寄存器 / 任务调度管理器 |
+| Cluster 0                 | 集群0                  |
+| Cluster CSR / TTS         | 集群控制与状态寄存器 / 顶层任务调度器 |
+| xbar                      | 交叉开关                 |
+| CSR / TTM                 | 控制与状态寄存器 / TEC 任务管理器 |
+| AIPU Core 0 / AIPU Core 1 | AIPU 核0 / AIPU 核1    |
 
 主机以任务配置块（Task Configuration Block，TCB）链的形式组织任务。主机 CPU 将 TCB 放入 DDR 中的命令池后，会配置 NPU 顶层的 TSM 寄存器以启动 NPU，并等待中断来检查返回状态。
 
