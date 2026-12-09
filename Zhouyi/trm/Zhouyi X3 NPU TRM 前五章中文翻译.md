@@ -15,17 +15,17 @@ created: 2026-12-07
 
 本译文按原手册顺序完整翻译第1至第5章，覆盖 **PDF 第19-65页，共47页**。内容包括引言、Zhouyi X3 NPU 概述、NPU 核级功能、顶层功能和内存映射；不包含附录 A 的寄存器详解及后续附录。
 
-原文：[[Zhouyi_X3_NPU_TRM_7030001_0000_01_en.pdf|Zhouyi X3 NPU 技术参考手册]]。文档编号为 `7030001_0000_01_en`，Issue 01，对应 r0p0 的首次 Beta 发布。英文源文件副本保存在本目录的 `00_sources` 中，便于 Obsidian 内按页回查。
+原文：[[Zhouyi/trm/00_sources/Zhouyi_X3_NPU_TRM_7030001_0000_01_en.pdf|Zhouyi X3 NPU 技术参考手册]]。文档编号为 `7030001_0000_01_en`，Issue 01，对应 r0p0 的首次 Beta 发布。英文源文件副本保存在本目录的 `00_sources` 中，便于 Obsidian 内按页回查。
 
 ## 章节导航
 
 | 章节 | 中文译文 | 英文原文页码 |
 |---|---|---|
-| 1 Introduction | [[01 引言 中文翻译]] | [[Zhouyi_X3_NPU_TRM_7030001_0000_01_en.pdf#page=19\|19-22]] |
-| 2 The Zhouyi X3 NPU | [[02 Zhouyi X3 NPU 中文翻译]] | [[Zhouyi_X3_NPU_TRM_7030001_0000_01_en.pdf#page=23\|23-35]] |
-| 3 NPU core level functions | [[03 NPU核级功能 中文翻译]] | [[Zhouyi_X3_NPU_TRM_7030001_0000_01_en.pdf#page=36\|36-59]] |
-| 4 NPU top-level functions | [[04 NPU顶层功能 中文翻译]] | [[Zhouyi_X3_NPU_TRM_7030001_0000_01_en.pdf#page=60\|60-62]] |
-| 5 Memory map | [[05 内存映射 中文翻译]] | [[Zhouyi_X3_NPU_TRM_7030001_0000_01_en.pdf#page=63\|63-65]] |
+| 1 Introduction | [[Zhouyi/trm/01 引言 中文翻译]] | [[Zhouyi/trm/00_sources/Zhouyi_X3_NPU_TRM_7030001_0000_01_en.pdf#page=19\|19-22]] |
+| 2 The Zhouyi X3 NPU | [[Zhouyi/trm/02 Zhouyi X3 NPU 中文翻译]] | [[Zhouyi/trm/00_sources/Zhouyi_X3_NPU_TRM_7030001_0000_01_en.pdf#page=23\|23-35]] |
+| 3 NPU core level functions | [[Zhouyi/trm/03 NPU核级功能 中文翻译]] | [[Zhouyi/trm/00_sources/Zhouyi_X3_NPU_TRM_7030001_0000_01_en.pdf#page=36\|36-59]] |
+| 4 NPU top-level functions | [[Zhouyi/trm/04 NPU顶层功能 中文翻译]] | [[Zhouyi/trm/00_sources/Zhouyi_X3_NPU_TRM_7030001_0000_01_en.pdf#page=60\|60-62]] |
+| 5 Memory map | [[Zhouyi/trm/05 内存映射 中文翻译]] | [[Zhouyi/trm/00_sources/Zhouyi_X3_NPU_TRM_7030001_0000_01_en.pdf#page=63\|63-65]] |
 
 ## 译文约定
 
@@ -61,12 +61,12 @@ created: 2026-12-07
 
 以下嵌入五个章节笔记，可直接在 Obsidian 阅读视图中连续阅读；也可使用上方链接单独打开各章。
 
-![[01 引言 中文翻译]]
+![[Zhouyi/trm/01 引言 中文翻译]]
 
-![[02 Zhouyi X3 NPU 中文翻译]]
+![[Zhouyi/trm/02 Zhouyi X3 NPU 中文翻译]]
 
-![[03 NPU核级功能 中文翻译]]
+![[Zhouyi/trm/03 NPU核级功能 中文翻译]]
 
-![[04 NPU顶层功能 中文翻译]]
+![[Zhouyi/trm/04 NPU顶层功能 中文翻译]]
 
-![[05 内存映射 中文翻译]]
+![[Zhouyi/trm/05 内存映射 中文翻译]]

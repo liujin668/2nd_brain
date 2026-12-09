@@ -12,7 +12,7 @@ confidentiality: "Confidential（机密，沿用原文标识）"
 
 # 2 Zhouyi X3 NPU
 
-原文：[[Zhouyi_X3_NPU_TRM_7030001_0000_01_en.pdf#page=23|PDF 第 23-35 页]]。返回 [[Zhouyi X3 NPU TRM 前五章中文翻译]]。
+原文：[[Zhouyi/trm/00_sources/Zhouyi_X3_NPU_TRM_7030001_0000_01_en.pdf#page=23|PDF 第 23-35 页]]。返回 [[Zhouyi/trm/Zhouyi X3 NPU TRM 前五章中文翻译]]。
 
 本章概述 Zhouyi X3 NPU 及其特性。
 
@@ -30,7 +30,7 @@ Zhouyi X3 NPU 采用统一的指令集架构，支持 AI 计算中各种标准�
 
 **图 2-1：处理器系统示例**
 
-![[Zhouyi/assets/p023.png]]
+![[Zhouyi/trm/assets/p023.png]]
 
 图中文字对照：
 
@@ -279,7 +279,7 @@ Zhouyi X3 NPU 可以配置为单核、多核或多集群。默认情况下，它
 
 **图 2-2：NPU 层次结构**
 
-![[Zhouyi/assets/p030.png]]
+![[Zhouyi/trm/assets/p030.png]]
 
 图中文字对照（保留实例名和缩写）：
 
@@ -550,4 +550,4 @@ Zhouyi X3 NPU 以采用 Verilog HDL 编写的可综合寄存器传输级（Regis
 
 对文档有影响的功能变更也列在 **B.1 修订记录（Revisions）** 中。
 
-上一章：[[01 引言 中文翻译]]。下一章：[[03 NPU核级功能 中文翻译]]。
+上一章：[[Zhouyi/trm/01 引言 中文翻译]]。下一章：[[Zhouyi/trm/03 NPU核级功能 中文翻译]]。

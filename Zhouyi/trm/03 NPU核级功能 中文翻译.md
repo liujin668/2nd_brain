@@ -10,7 +10,7 @@ created: 2026-12-07
 
 # 3 NPU 核级功能
 
-原文：[[Zhouyi_X3_NPU_TRM_7030001_0000_01_en.pdf#page=36|PDF 第36-59页]]。返回 [[Zhouyi X3 NPU TRM 前五章中文翻译]]。
+原文：[[Zhouyi/trm/00_sources/Zhouyi_X3_NPU_TRM_7030001_0000_01_en.pdf#page=36|PDF 第36-59页]]。返回 [[Zhouyi/trm/Zhouyi X3 NPU TRM 前五章中文翻译]]。
 
 （原文 PDF 第 36 页）
 
@@ -24,7 +24,7 @@ NPU 核作为神经网络（NN）任务组处理单元，处理单个 NN 任务�
 
 **图 3-1：核概览**
 
-![[Zhouyi/assets/p036.png]]
+![[Zhouyi/trm/assets/p036.png]]
 
 图中文字对照：
 
@@ -60,7 +60,7 @@ Zhouyi X3 NPU 支持 Zhouyi v3.1 架构和指令集。该架构和指令集支�
 
 **图 3-2：指令组槽位分配**
 
-![[Zhouyi/assets/p037.png]]
+![[Zhouyi/trm/assets/p037.png]]
 
 图中的指令组及槽位分配译写如下。`NOP` 表示空操作；`MISC_0` 和 `MISC_1` 保留原图标识。
 
@@ -150,7 +150,7 @@ VPE 同时支持预测模式和非预测模式。在预测模式下，使用 32 
 
 **图 3-3：T 寄存器数据结构**
 
-![[Zhouyi/assets/p039.png]]
+![[Zhouyi/trm/assets/p039.png]]
 
 图中文字及排列对照：
 
@@ -166,7 +166,7 @@ VPE 同时支持预测模式和非预测模式。在预测模式下，使用 32 
 
 **图 3-4：P 寄存器数据结构**
 
-![[Zhouyi/assets/p040.png]]
+![[Zhouyi/trm/assets/p040.png]]
 
 图中 `Byte`、`Halfword`、`Word` 分别表示字节、半字、字；`Zero/Merge Mode` 表示置零/合并模式。按图中从左至右的顺序：
 
@@ -336,7 +336,7 @@ AIFF 指令为 64 位指令，每条指令都必须放在一个 64 位 VLIW 指�
 
 **图 3-6：AIFF 指令编码**
 
-![[Zhouyi/assets/p044.png]]
+![[Zhouyi/trm/assets/p044.png]]
 
 图中编码按位段译写如下：
 
@@ -389,7 +389,7 @@ AIFF 操作共有三类描述符。
 
 **图 3-8：参数描述符**
 
-![[Zhouyi/assets/p045.png]]
+![[Zhouyi/trm/assets/p045.png]]
 
 图中的 `param addr descriptor` 为“参数地址描述符”；其余通用标记与图 3-7 相同。各单元格如下。
 
@@ -555,7 +555,7 @@ MTP 具有以下特性和限制。
 
 ### 3.3.3 ITP
 
-原文：[[Zhouyi_X3_NPU_TRM_7030001_0000_01_en.pdf#page=48|PDF 第 48–50 页]]。
+原文：[[Zhouyi/trm/00_sources/Zhouyi_X3_NPU_TRM_7030001_0000_01_en.pdf#page=48|PDF 第 48–50 页]]。
 
 ITP 支持以下功能：
 
@@ -636,7 +636,7 @@ ITP 支持以下功能：
 
 ### 3.3.4 PTP
 
-原文：[[Zhouyi_X3_NPU_TRM_7030001_0000_01_en.pdf#page=50|PDF 第 50–52 页]]。
+原文：[[Zhouyi/trm/00_sources/Zhouyi_X3_NPU_TRM_7030001_0000_01_en.pdf#page=50|PDF 第 50–52 页]]。
 
 PTP 支持以下功能：
 
@@ -707,13 +707,13 @@ PTP 支持以下功能：
 
 ### 3.3.5 权重压缩格式
 
-原文：[[Zhouyi_X3_NPU_TRM_7030001_0000_01_en.pdf#page=52|PDF 第 52 页]]。
+原文：[[Zhouyi/trm/00_sources/Zhouyi_X3_NPU_TRM_7030001_0000_01_en.pdf#page=52|PDF 第 52 页]]。
 
 权重压缩算法以 4 位数据压缩为基础，随后扩展到 8 位数据压缩。
 
 ## 3.4 段管理单元
 
-原文：[[Zhouyi_X3_NPU_TRM_7030001_0000_01_en.pdf#page=52|PDF 第 52–53 页]]。
+原文：[[Zhouyi/trm/00_sources/Zhouyi_X3_NPU_TRM_7030001_0000_01_en.pdf#page=52|PDF 第 52–53 页]]。
 
 段管理单元（Segment Management Unit）用于将虚拟（线性）地址重新映射到另一个虚拟地址。段管理单元复用专用的段输入区域。NPU 核内的所有单元都可以访问这些区域。对段重映射区域的访问被定义为不可缓存，这意味着缓存一致性必须由软件维护。
 
@@ -721,7 +721,7 @@ PTP 支持以下功能：
 
 **图 3-10：地址的存储器视图**
 
-![[Zhouyi/assets/p053.png]]
+![[Zhouyi/trm/assets/p053.png]]
 
 图中文字对照：
 
@@ -749,7 +749,7 @@ PTP 支持以下功能：
 
 ## 3.5 同步功能
 
-原文：[[Zhouyi_X3_NPU_TRM_7030001_0000_01_en.pdf#page=54|PDF 第 54–56 页]]。
+原文：[[Zhouyi/trm/00_sources/Zhouyi_X3_NPU_TRM_7030001_0000_01_en.pdf#page=54|PDF 第 54–56 页]]。
 
 NPU 为不同粒度的同步提供以下四类机制。
 
@@ -763,7 +763,7 @@ HTS 使用同步事件标志，为异步操作或异步处理过程提供同步�
 
 **图 3-11：同步标志位域**
 
-![[Zhouyi/assets/p054.png]]
+![[Zhouyi/trm/assets/p054.png]]
 
 | 位域 | 原图名称 | 中文含义 |
 |---|---|---|
@@ -836,7 +836,7 @@ TSM 选择要发射的 TCB 时，会检查其依赖关系。
 
 ## 3.6 直接存储器访问
 
-原文：[[Zhouyi_X3_NPU_TRM_7030001_0000_01_en.pdf#page=56|PDF 第 56–59 页]]。
+原文：[[Zhouyi/trm/00_sources/Zhouyi_X3_NPU_TRM_7030001_0000_01_en.pdf#page=56|PDF 第 56–59 页]]。
 
 直接存储器访问（Direct Memory Access，DMA）请求由 TEC 以指令形式发起。同一 TEC 中的 DMA 请求作为异步指令执行，需要使用同步标志维护这些异步指令的顺序。不同 TEC 的 DMA 请求被视为独立的 DMA 通道，程序员应维护数据顺序，以避免地址重叠。
 
@@ -846,7 +846,7 @@ DMA 指令是 64 位指令，每条指令都必须放入一个 64 位 VLIW 指�
 
 **图 3-12：DMA 指令编码**
 
-![[Zhouyi/assets/p057.png]]
+![[Zhouyi/trm/assets/p057.png]]
 
 图 3-12 的字段说明如下：
 
@@ -942,4 +942,4 @@ GDMA 单元有五个通道，其中四个用于直接搬移和立即数数据搬
 | 上采样（Upsampling） | GDMA | 数据上采样。 |
 | 立即数搬移（Immediate movement） | GDMA | 使用立即数数据填充目标位置。 |
 
-上一章：[[02 Zhouyi X3 NPU 中文翻译]]。下一章：[[04 NPU顶层功能 中文翻译]]。
+上一章：[[Zhouyi/trm/02 Zhouyi X3 NPU 中文翻译]]。下一章：[[Zhouyi/trm/04 NPU顶层功能 中文翻译]]。

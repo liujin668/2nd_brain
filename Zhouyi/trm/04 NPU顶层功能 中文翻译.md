@@ -10,7 +10,7 @@ created: 2026-12-07
 
 # 4 NPU 顶层功能
 
-原文：[[Zhouyi_X3_NPU_TRM_7030001_0000_01_en.pdf#page=60|PDF 第60-62页]]。返回 [[Zhouyi X3 NPU TRM 前五章中文翻译]]。
+原文：[[Zhouyi/trm/00_sources/Zhouyi_X3_NPU_TRM_7030001_0000_01_en.pdf#page=60|PDF 第60-62页]]。返回 [[Zhouyi/trm/Zhouyi X3 NPU TRM 前五章中文翻译]]。
 
 本章介绍 Zhouyi X3 NPU 的顶层功能。
 
@@ -22,7 +22,7 @@ created: 2026-12-07
 
 **图4-1：任务调度器结构**
 
-![[Zhouyi/assets/p060.png]]
+![[Zhouyi/trm/assets/p060.png]]
 
 | 图中标注                      | 中文                   |
 | ------------------------- | -------------------- |
@@ -47,7 +47,7 @@ TSM 位于 NPU 顶层。它接收主机 CPU 的命令，并维护命令池状态
 
 **图4-2：TSM 结构**
 
-![[Zhouyi/assets/p061.png]]
+![[Zhouyi/trm/assets/p061.png]]
 
 | 图中英文 | 中文 |
 |---|---|
@@ -76,7 +76,7 @@ TSM 根据 GM 配置的大小，向不同的核动态分配 GM 页。
 
 TSM 从 DDR 预先装载多个 TCB，处理它们之间的依赖关系，并在硬件资源可用时将可调度任务分派给 NPU 核。
 
-关于 TCB 的依赖检查，参见 [[03 NPU核级功能 中文翻译#3.5 同步功能|3.5 同步功能]]中的“跨核/跨集群任务同步”部分。
+关于 TCB 的依赖检查，参见 [[Zhouyi/trm/03 NPU核级功能 中文翻译#3.5 同步功能|3.5 同步功能]]中的“跨核/跨集群任务同步”部分。
 
 ## 4.2 TrustZone
 
@@ -117,4 +117,4 @@ DAP 符合 TrustZone。因此，Zhouyi X3 NPU 的 DAP 遵循以下 TrustZone 实
 - 无论 DAP 请求的安全状态如何，DAP 都只在 NPU 处于非安全状态时工作。
 - 对违反安全状态要求的请求，操作会静默失败。
 
-上一章：[[03 NPU核级功能 中文翻译]]。下一章：[[05 内存映射 中文翻译]]。
+上一章：[[Zhouyi/trm/03 NPU核级功能 中文翻译]]。下一章：[[Zhouyi/trm/05 内存映射 中文翻译]]。
