@@ -28,12 +28,16 @@ package chi_pair_rm_pkg;
   class chi_pair_rm extends uvm_subscriber #(pair_flit_t);
     `uvm_component_utils(chi_pair_rm)
 
-    // One A write and one B read per test, both targeting this line.
+    // Repeated pairs on this line. The next pair starts on a later cycle
+    // after both transactions of the previous pair have drained.
     localparam logic [63:0] ADDR = 64'h1000;
     localparam logic [15:0] INITIAL_VALUE = 16'h0000;
     typedef enum {WR_REQ, WR_DBID, WR_COMP, WR_DAT, RD_REQ, RD_DAT} slot_e;
     local pair_flit_t sampled[slot_e];
+    local logic [15:0] line_value = INITIAL_VALUE;
     local bit invalid_trace;
+    local longint unsigned last_pair_cycle;
+    int unsigned closed_pairs, checked_pairs, unresolved_pairs;
 
     function new(string name, uvm_component parent);
       super.new(name, parent);
@@ -49,6 +53,12 @@ package chi_pair_rm_pkg;
     endfunction
 
     virtual function void write(pair_flit_t t);
+      if (t.kind == OTHER_FLIT || invalid_trace) return;
+      if (closed_pairs != 0 && t.cycle <= last_pair_cycle) begin
+        invalid_trace = 1;
+        `uvm_error("CHI_PAIR", "Next pair must start on a later cycle")
+        return;
+      end
       case (t.kind)
         A_TXREQ_WRITE_UNIQUE: remember(WR_REQ, t);
         A_RXRSP_DBID:         remember(WR_DBID, t);
@@ -60,61 +70,67 @@ package chi_pair_rm_pkg;
         A_TXDAT_WRITE_DATA:   remember(WR_DAT, t);
         B_TXREQ_READ_UNIQUE:  remember(RD_REQ, t);
         B_RXDAT_COMP_DATA:    remember(RD_DAT, t);
-        OTHER_FLIT:           return;
         default: begin
           invalid_trace = 1;
           `uvm_error("CHI_PAIR", "Unsupported flit or unsuccessful transaction")
         end
       endcase
+      if (invalid_trace) return;
+
+      // These errors are knowable from this flit alone.
+      if ((t.kind inside {A_TXREQ_WRITE_UNIQUE, B_TXREQ_READ_UNIQUE}) &&
+          t.addr !== ADDR) begin
+        invalid_trace = 1;
+        `uvm_error("CHI_PAIR", "Request outside the watched line at 0x1000")
+        return;
+      end
+      if (t.kind == A_TXDAT_WRITE_DATA &&
+          (t.be[1:0] !== 2'b11 || $isunknown(t.data[15:0]))) begin
+        invalid_trace = 1;
+        `uvm_error("CHI_PAIR", "Expected two enabled, known write bytes")
+        return;
+      end
+      if (t.kind == B_RXDAT_COMP_DATA && $isunknown(t.data[15:0])) begin
+        invalid_trace = 1;
+        `uvm_error("CHI_PAIR", "Unknown read data")
+        return;
+      end
+      if (sampled.num() == RD_DAT + 1) finish_pair();
     endfunction
 
-    virtual function void check_phase(uvm_phase phase);
+    local function void finish_pair();
       pair_flit_t w, grant, comp, wd, r, rd;
       logic [15:0] old_value, new_value, expected, actual;
-      slot_e slot;
-      super.check_phase(phase);
-
-      // Evaluate after both monitors drain. Callback order across ports is irrelevant.
-      slot = slot.first();
-      do begin
-        if (!sampled.exists(slot)) begin
-          invalid_trace = 1;
-          `uvm_error("CHI_PAIR", $sformatf("Missing %s", slot.name()))
-        end
-        slot = slot.next();
-      end while (slot != slot.first());
-      if (invalid_trace) return;
 
       w = sampled[WR_REQ];       r = sampled[RD_REQ];
       grant = sampled[WR_DBID];  comp = sampled[WR_COMP];
       wd = sampled[WR_DAT];      rd = sampled[RD_DAT];
 
-      if (w.addr !== ADDR || r.addr !== ADDR) begin
-        `uvm_error("CHI_PAIR", "Both requests must target 0x1000")
-        return;
-      end
       // A's DAT carries the allocated DBID in its TxnID field.
       if ($isunknown({w.src_id, w.txn_id, grant.dbid, grant.src_id, r.src_id, r.txn_id}) ||
           grant.txn_id !== w.txn_id || grant.tgt_id !== w.src_id ||
           comp.txn_id  !== w.txn_id || comp.tgt_id  !== w.src_id ||
           wd.txn_id !== grant.dbid  || wd.tgt_id !== grant.src_id || wd.src_id !== w.src_id ||
           rd.txn_id !== r.txn_id    || rd.tgt_id !== r.src_id) begin
+        invalid_trace = 1;
         `uvm_error("CHI_PAIR", "REQ, RSP and DAT identifiers do not match")
         return;
       end
-      if (wd.be[1:0] !== 2'b11 || $isunknown({wd.data[15:0], rd.data[15:0]})) begin
-        `uvm_error("CHI_PAIR", "Need both written bytes enabled and known read/write data")
-        return;
-      end
 
-      old_value = INITIAL_VALUE;
+      old_value = line_value;       // includes every earlier pair's write
       new_value = wd.data[15:0];    // sampled A write data, independent of B
       actual    = rd.data[15:0];    // sampled B read data
+      line_value = new_value;       // authoritative A write for the next pair
+      foreach (sampled[i])
+        if (sampled[i].cycle > last_pair_cycle) last_pair_cycle = sampled[i].cycle;
+      sampled.delete();
+      closed_pairs++;
       if (comp.cycle < rd.cycle) begin
         expected = new_value;      // normal allocating ReadUnique, same line
       end else if (rd.cycle < w.cycle) begin
         expected = old_value;      // read finished before A even issued its request
       end else begin
+        unresolved_pairs++;
         if (actual !== old_value && actual !== new_value)
           `uvm_error("CHI_PAIR", $sformatf("Read %04h, outside {%04h, %04h}",
                                           actual, old_value, new_value))
@@ -124,11 +140,30 @@ package chi_pair_rm_pkg;
         return;
       end
 
+      checked_pairs++;
       if (actual !== expected)
         `uvm_error("CHI_PAIR", $sformatf("addr=%h expected=%04h actual=%04h",
                                         ADDR, expected, actual))
       else
-        `uvm_info("CHI_PAIR", $sformatf("addr=%h checked=%04h", ADDR, actual), UVM_LOW)
+        `uvm_info("CHI_PAIR", $sformatf("addr=%h checked=%04h", ADDR, actual), UVM_HIGH)
+    endfunction
+
+    virtual function void check_phase(uvm_phase phase);
+      slot_e slot;
+      super.check_phase(phase);
+      if (invalid_trace) return; // already reported by write()
+      if (sampled.num() != 0) begin
+        slot = slot.first();
+        do begin
+          if (!sampled.exists(slot))
+            `uvm_error("CHI_PAIR_INCOMPLETE", $sformatf("Missing %s", slot.name()))
+          slot = slot.next();
+        end while (slot != slot.first());
+      end else if (closed_pairs == 0) begin
+        `uvm_error("CHI_PAIR_EMPTY", "No monitored pair was observed")
+      end
+      `uvm_info("CHI_PAIR_SUMMARY", $sformatf("closed=%0d checked=%0d unresolved=%0d",
+                closed_pairs, checked_pairs, unresolved_pairs), UVM_LOW)
     endfunction
   endclass
 endpackage
