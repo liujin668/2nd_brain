@@ -1,13 +1,24 @@
 ---
 title: MISTY DV两阶段拉仓流程
 created: 2026-12-04
-updated: 2026-12-04
-tags: [MISTY, DV, Git, repo]
+updated: 2026-12-26
+tags: [MISTY, SoC, DV, Git, Gerrit, repo]
+aliases:
+  - MISTY DV多仓搭建与使用流程
+  - DV建仓流程
+  - MISTY验证多仓
 ---
 
 # MISTY DV两阶段拉仓流程
 
-目标：每位 DV 工程师先执行设计拉仓流程，再追加 DV 仓，在一个工作区得到完整的 de/ 和 dv/。下面是 SOC Linux tcsh 上的操作指南。远端建仓、权限修改、推送和实际拉仓尚需你执行。
+先按设计流程拉取 DE，再用 DV 自己维护的清单追加 14 个 DV 代码仓。整个工作区只初始化一次。
+
+本文命令适用于 SoC Linux 的 tcsh，示例账号和个人路径按实际替换。关联记录：[[2026-12-03]]。
+
+> [!tip] 从哪里开始
+> - **新成员**从 [[#3. 每位成员：先执行设计流程|第 3 节]] 开始。已有纯 DE 工作区直接看 [[#4. 每位成员：再执行 DV 追加流程|第 4 节]]。
+> - **已拉好仓**看 [[#5. 后续更新|更新]]、[[#6. 子仓开发与送审|开发送审]] 或 [[#7. 保存回归基线|回归基线]]。遇到问题看 [[#8. 常见问题|排错]]。
+> - **DV 管理员**首次部署看 [[#2. DV admin 一次性准备|第 2 节]]。已创建的仓跳过建仓步骤，新增仓看 [[#管理员增加 DV 仓]]。
 
 ## 1. 采用的结构
 
@@ -27,27 +38,33 @@ tags: [MISTY, DV, Git, repo]
 └── dv/
 ```
 
-这里示例使用新的 misty_two_stage，保留你原来已经做过实验的 misty。团队可将各自的新工作区命名为 misty。
+`misty_two_stage` 是示例工作区名。设计版本由第一阶段选择的 `default.xml` 或 release 清单决定。DV 管理员只维护 `MISTY/dv/manifest` 中的 `dv.xml` 和 `sync_dv.py`，无需修改设计清单。
 
-MISTY/dv/manifest 在本方案中发布追加配置和脚本；不会作为 repo init 的主清单，不必准备 default.xml。此前方案中的 default.xml、de.xml 即便仍保留在该仓，也不由本脚本加载。
+| 要做的事 | 操作的仓 | 发布方式 |
+|---|---|---|
+| 选设计版本 | `MISTY/manifest` | 按设计指南选清单，DV 成员只读 |
+| 增加 DV 项目、更新同步脚本 | `MISTY/dv/manifest` | 有直推权限的 DV 管理员发布到 `refs/heads/master` |
+| 提交验证代码 | `MISTY/dv/common` 等代码仓 | 开发者推到 `refs/for/master` 送审，Submit 后合入 |
 
 ## 2. DV admin 一次性准备
 
-已完成的建仓和权限步骤直接跳过。Git、repo、SSH 账户和版本继续使用现有配置。
-
 ### 2.1 创建仓及 master
 
-需要 MISTY/dv/manifest，以及 common、chip_top、mscp、cpu、npu、pcie、ls、eth、ufs、usb、ddr、smmu、mainbus、crg 这 14 个代码仓。
+先在已登录的 Gerrit 中[检查 Create Project 权限](http://szc-gerritas01.armchina.com:8080/accounts/self/capabilities?q=createProject)。返回 `"createProject": true` 表示具备建仓权限。已有仓的 Owner 不一定能建新仓，缺少权限时联系平台管理员代建或授权。
 
-相应管理员组需先存在，你是组成员。例如 MISTY-dv-manifest-admins 和 MISTY-dv-common-admins。
+1. 在 **Browse → Groups** 查找或创建管理组，如 `MISTY-dv-manifest-admins`、`MISTY-dv-common-admins`，以及开发组，如 `MISTY-dv-common-devs`。在 **Members** 加入负责人和成员，或在 **Included Groups** 引入团队组。
+2. 确认负责人已加入管理组。组的 Owners 管理成员和组设置，仓库的 Owner 管理项目权限。组名本身不赋权，建仓后按第 2.2 节配置。
+3. 确认父项目和管理组。`--parent` 指定权限继承来源，`--owner` 指定管理组。仓名里的斜杠不产生继承关系，无需先创建 `MISTY/dv` 仓。
 
-若 manifest 仓尚未创建：
+需要清单仓 `MISTY/dv/manifest`，以及 common、chip_top、mscp、cpu、npu、pcie、ls、eth、ufs、usb、ddr、smmu、mainbus、crg 这 14 个代码仓。
+
+仅在清单仓尚未创建时执行以下命令。
 
 ```tcsh
 ssh -p 29418 jinliu01@szc-gerritas01.armchina.com gerrit create-project --parent All-Projects --owner MISTY-dv-manifest-admins --branch master --empty-commit MISTY/dv/manifest
 ```
 
-若代码仓尚未创建，以 common 为例；其他仓替换组名和仓名：
+以下命令创建 common 代码仓。其他仓替换组名和仓名。
 
 ```tcsh
 ssh -p 29418 jinliu01@szc-gerritas01.armchina.com gerrit create-project --parent All-Projects --owner MISTY-dv-common-admins --branch master --empty-commit MISTY/dv/common
@@ -59,9 +76,11 @@ ssh -p 29418 jinliu01@szc-gerritas01.armchina.com gerrit create-project --parent
 git ls-remote ssh://jinliu01@szc-gerritas01.armchina.com:29418/MISTY/dv/manifest refs/heads/master
 ```
 
-正常输出一串 SHA 和 refs/heads/master。报错或无输出先处理，不继续后续步骤。
+检查代码仓时，将地址末尾的 `manifest` 换成对应仓名。正常输出一串 SHA 和 `refs/heads/master`。报错或无输出先处理，不继续后续步骤。
 
-### 2.2 配置本仓权限
+`--empty-commit` 适合从零开始。需要保留旧仓历史时，先确认迁移方案。批量创建其余子系统仓见 [[#附录：批量创建子系统仓]]。
+
+### 2.2 分别配置清单仓和代码仓权限
 
 在 MISTY/dv/manifest → Access 检查或添加：
 
@@ -75,11 +94,20 @@ git ls-remote ssh://jinliu01@szc-gerritas01.armchina.com:29418/MISTY/dv/manifest
 
 在 Add group 输入组名后，要点击下拉候选中的实际组，看到 ALLOW + 组名链接的规则后再 SAVE。仅输入组名文字不会添加规则。
 
-所有 DV 工程师还要有各 DV 代码仓的 Read 权限。原有 DE 读取权限照常使用。你是 DV admin，配置上述技术权限后，可直接发布 DV manifest，不需要他人审批。
+**DV 代码仓**单独配置。以下以 `MISTY/dv/common` 为例，其他仓按实际组名替换。
+
+| 角色 | Gerrit 权限 |
+|---|---|
+| `MISTY-dv-common-admins` | 仓库 Owner |
+| 需要拉仓的 DV 团队 | Read，覆盖清单列出的所有 DV 代码仓 |
+| `MISTY-dv-common-devs` | 在 `refs/for/refs/heads/master` 授予上传评审的 Push |
+| 审核人和合入人 | 按团队规则配置 Code-Review、Submit 和 CI/Verified |
+
+保留现有 DE 读取权限。代码仓送审使用 `refs/for/master`，不要照搬清单仓的直推权限。
 
 ### 2.3 建立维护副本
 
-在 SOC tcsh 中执行：
+在 SoC 服务器的 tcsh 中执行以下命令。
 
 ```tcsh
 mkdir -p /project/cse/hw/jinliu01/misty_dv_admin
@@ -88,14 +116,9 @@ git clone --branch master ssh://jinliu01@szc-gerritas01.armchina.com:29418/MISTY
 cd dv-manifest
 ```
 
-如果已有 DV manifest 的独立维护副本，可以复用。
+已有独立维护副本可跳过上面的 clone，先用 `git remote -v` 确认地址。进入已发布的仓后检查 `ls -l dv.xml sync_dv.py`。两份文件均以 DV 清单仓中的版本为准。
 
-将两个交付文件放入服务器上的 /project/cse/hw/jinliu01/misty_dv_admin/dv-manifest/：
-
-- [dv.xml](output/misty-dv-two-stage/dv.xml)
-- [sync_dv.py](output/misty-dv-two-stage/sync_dv.py)
-
-可通过已有文件传输方式复制，也可在 gvim 中新建同名文件并粘贴内容。不要只保存到个人工作区的 .repo/manifests 中。
+首次部署时，将下方 XML 和团队的 `sync_dv.py` 放在维护副本根目录。下方只收录 XML，脚本需要从已有 DV 清单仓或工作区的 `.repo/dv-manifest/` 取得。不要只把文件放进个人的 `.repo/manifests/`。
 
 清单内容：
 
@@ -148,7 +171,7 @@ cd dv-manifest
 </manifest>
 ```
 
-这份清单显式复用设计清单已定义的 origin remote，为 DV 项目单独指定 master。不写 remote/default 定义，不写 fetch="../.."，也不 include 设计 default.xml。
+这份清单复用设计清单定义的 `origin`，为 DV 项目单独指定 `master`。使用 release 时也要确认它定义了同名 remote，且可解析到 DV 仓。DV 清单无需重复定义 remote/default，也不引入设计的 default.xml。
 
 尚未建好的 DV 项目先整条注释掉；至少保留一个已创建且有 master 的 DV 仓。
 
@@ -172,11 +195,13 @@ git commit -m "Add DV local manifest and targeted sync helper"
 git push origin HEAD:refs/heads/master
 ```
 
-只添加这两个文件即可，不提交 Python 生成的 __pycache__。直接推送 master，无需通过 refs/for/master 发起评审。
+仅提交这两个文件，不提交 Python 生成的 `__pycache__`。此处直推仅适用于已获授权的 DV 清单仓管理员。
 
 ## 3. 每位成员：先执行设计流程
 
-以下示例账户和个人目录由每人修改。使用新的空目录；已有纯 DE 工作区可跳到第 4 节。
+示例环境的 repo 入口为 `/project/cse/hw/tools/bin/repo`，内部镜像为 `/project/cse/hw/tools/git-repo.git`，以服务器配置为准。
+
+使用新的空目录。已有纯 DE 工作区可跳到第 4 节。若主清单或其他 local manifest 已声明 DV 路径，先看 [[#8. 常见问题]]，避免重复追加。
 
 ```tcsh
 set DV_GERRIT_USER = jinliu01
@@ -194,20 +219,21 @@ repo init -u ssh://${DV_GERRIT_USER}@szc-gerritas01.armchina.com:29418/MISTY/man
 repo sync -j4
 ```
 
-第二阶段保留第一阶段选定的设计清单及 DE 代码版本。
+第二阶段保留第一阶段选定的设计清单及 DE 代码版本。若 release 锁定了 RTL 的 SHA，DV 仍按自己的清单跟随 master。
 
 ## 4. 每位成员：再执行 DV 追加流程
 
-仍在工作区根目录执行：
+在工作区根目录执行。可先用 `repo list -a` 确认没有同名 DV 路径。若已有 `.repo/dv-manifest`，直接按第 5 节更新。若已有同名路径但没有该配置副本，先看第 8 节。
 
 ```tcsh
-git clone --branch master ssh://${DV_GERRIT_USER}@szc-gerritas01.armchina.com:29418/MISTY/dv/manifest .repo/dv-manifest
-python3 .repo/dv-manifest/sync_dv.py
+set DV_GERRIT_USER = jinliu01
+git clone --branch master ssh://${DV_GERRIT_USER}@szc-gerritas01.armchina.com:29418/MISTY/dv/manifest .repo/dv-manifest && python3 .repo/dv-manifest/sync_dv.py
 ```
 
-若是在新终端继续操作，需要重新设置 DV_GERRIT_USER。配置目录已经克隆过时，不再次 clone，按第 5 节更新。
+`&&` 确保 clone 成功后才运行脚本。
 
-脚本会：
+按现有流程，脚本会执行以下操作，实际行为以团队发布的脚本版本为准。
+
 1. 确认在工作区根目录运行，配置副本位于 .repo/dv-manifest。
 2. 检查清单仅包含 DV 代码项目、路径均在 dv/ 下且不重复；空清单拒绝执行。
 3. 安装 .repo/local_manifests/misty-dv.xml。
@@ -239,8 +265,7 @@ DV manifest 配置副本在 .repo/dv-manifest，不会自动生成 dv/manifest�
 
 ```tcsh
 cd /project/cse/hw/jinliu01/misty_two_stage
-git -C .repo/dv-manifest pull --ff-only origin master
-python3 .repo/dv-manifest/sync_dv.py
+git -C .repo/dv-manifest pull --ff-only origin master && python3 .repo/dv-manifest/sync_dv.py
 ```
 
 pull 失败时先处理失败，不继续运行脚本。这个配置副本用于读取团队发布内容；管理员在独立维护副本中编辑和发布。
@@ -255,10 +280,10 @@ repo sync --no-manifest-update -j4 dv/common
 
 ### 管理员增加 DV 仓
 
-1. 在 Gerrit 创建仓、master 分支、团队读取权限。
+1. 在 Gerrit 创建仓和 master 分支，配置团队读取与代码送审权限。
 2. 在管理员维护副本的 dv.xml 增加项目条目。
 3. 提交并直接 push 到 DV manifest 的 master。
-4. 团队执行“只更新 DV”的两条命令。
+4. 团队执行上面的“只更新 DV”流程。
 
 脚本从 XML 自动提取项目列表，不需要另改同步路径列表。
 
@@ -266,19 +291,142 @@ repo sync --no-manifest-update -j4 dv/common
 
 按设计流程处理。DV 已加入后，不带项目参数的 repo sync 会同步 DE 和 DV。只需要更新 DV 时使用上述脚本或指定 DV 项目的命令。
 
-## 6. 旧工作区注意点
+## 6. 子仓开发与送审
 
-此前你测试过主 dv.xml include default.xml 的方案。如果主清单已经列出 DV，再追加同样项目会报重复项目/路径。
+从工作区根目录开始。以 `dv/common` 为例，`repo start` 只在首次创建该开发分支时执行。
 
-建议先用新的 misty_two_stage 验证；保留旧 misty，不删除其 .repo、de/、dv/。已有纯 DE 工作区可直接执行第 4 节。已有其他 DV local manifest 时，先确认是否声明了相同项目。
+```tcsh
+repo start add-common-env dv/common
+cd dv/common
+git status
+git remote -v
+git branch --show-current
+git rev-parse --git-path hooks/commit-msg
+```
 
-不要用第二次 repo init -u .../MISTY/dv/manifest 来实现“追加”；它会切换主清单来源。追加由 .repo/local_manifests/misty-dv.xml 实现。
+确认 remote 指向 `MISTY/dv/common`。检查上一步打印的 hook 文件存在且可执行。若设置了 `core.hooksPath`，以自定义目录为准。缺失时按 [Gerrit 的 commit-msg 安装说明](https://gerrit-review.googlesource.com/Documentation/cmd-hook-commit-msg.html) 安装。导入源文件时排除旧的 `.git/`、`.repo/`、波形、编译产物和回归日志。
 
-## 7. 验证范围和依据
+修改后先检查暂存内容，下面的 `README.md` 替换为实际改动的文件。
 
-交付文件不代表已在 SOC 执行。实际 repo 版本、Gerrit 权限、分支存在情况、网络与 EDA 环境仍需在服务器验证。repo launcher 版本不一定等于内部 repo 源码版本；若 --no-manifest-update 不被识别，先检查 repo version 和 repo help sync，不要删掉该参数后全仓重试。
+```tcsh
+git diff
+git add README.md
+git diff --cached --check
+git diff --cached
+git commit -m "Add common verification environment"
+git log -1 --format=%B
+```
 
-- [repo Local Manifests](https://gerrit.googlesource.com/git-repo/+/v2.74/docs/manifest-format.md#Local-Manifests)
-- [repo sync 项目选择和 no-manifest-update](https://gerrit.googlesource.com/git-repo/+/v2.74/man/repo-sync.1)
-- [repo list 的 all 和 groups 选项](https://gerrit.googlesource.com/git-repo/+/v2.74/man/repo-list.1)
-- [Gerrit Push 权限](https://gerrit-review.googlesource.com/Documentation/access-control.html#category_push)
+确认提交说明末尾有 `Change-Id`，再上传评审。
+
+```tcsh
+git push origin HEAD:refs/for/master
+```
+
+修改同一个未合入的 Change 时，先暂存本次修改，确认 HEAD 是目标提交，再执行以下命令。保留原 Change-Id，Gerrit 才能在同一仓和目标分支下更新原评审。
+
+```tcsh
+git diff --cached
+git commit --amend --no-edit
+git push origin HEAD:refs/for/master
+```
+
+> [!warning] 限定操作范围
+> 即使在 `dv/common` 目录，未指定项目的 `repo forall` 也可能遍历 DE 和 DV。只看当前仓用 `git branch --show-current`。从工作区根目录只查 common 可用 `repo forall dv/common -c 'git branch --show-current'`。避免全仓切分支，尤其是固定 RTL 版本的工作区。
+
+## 7. 保存回归基线
+
+设计 release 只固定它列出的设计项目。要复现某次 DE + DV 联合回归，先确认工作区干净、相关提交已合入且其他成员能读取。从工作区根目录执行，文件名按回归编号修改，避免覆盖之前的基线。
+
+```tcsh
+repo status
+repo manifest -r -o ../MISTY_dv_verified_baseline.xml
+git -C .repo/dv-manifest rev-parse HEAD
+```
+
+检查导出的 XML 同时包含预期的 `de/` 和 `dv/` 项目及其 SHA。单独记录最后一条命令输出的 DV 清单仓提交号，连同仿真器版本、命令、配置和 seed 一起保存。未提交的改动和仿真产物不在清单里。
+
+> [!important] 完整基线与追加清单用途不同
+> 已含 DE 和 DV 的完整基线应单独归档。不要拿它覆盖只含 DV 的 `dv.xml`，也不要在使用完整基线的工作区再追加同一批 DV 仓。
+
+## 8. 常见问题
+
+| 现象 | 先检查什么 |
+|---|---|
+| 已建仓，本地却没有目录 | 建仓只影响远端。确认管理员已发布清单，成员按第 5 节更新。用 `repo list -a -g misty-dv` 查清单，普通 `repo list` 可能看不到尚未检出的仓。 |
+| 同名项目或路径重复 | 检查 `.repo/manifest.xml` 引用的主清单和 `.repo/local_manifests/`。旧工作区若已有 DV，保留原目录，另建纯 DE 工作区验证。 |
+| 找不到清单或脚本 | 主清单来自 `MISTY/manifest`。检查 `git -C .repo/dv-manifest remote -v` 和 `ls -l .repo/dv-manifest/`，确认 DV 清单仓已发布两个文件。 |
+| 新增 DV 仓只在管理员电脑可见 | 确认 `dv.xml` 变更已到远端 master。成员先更新 `.repo/dv-manifest` 再运行脚本，单独 `repo sync` 不更新这个 clone。 |
+| 项目不存在、无权限或无 master | 核对仓名、本人账号、Read 权限及第 2.1 节的 `git ls-remote` 结果。初始空提交的目录只有隐藏的 `.git` 也正常。 |
+| 代码 push 成功，同事拉不到 | `refs/for/master` 只创建或更新评审。确认已 Submit 到对应代码仓的 master。 |
+| missing Change-Id | 安装并启用 commit-msg hook，在目标提交上执行 `git commit --amend --no-edit`，检查提交说明后重新送审。 |
+| 不识别 `--no-manifest-update` | 在 SoC 服务器查 `repo version` 和 `repo help sync`。不要直接改成全仓同步，以免改变 DE 版本。 |
+| `Bad configuration option: setenv` | 在执行 repo 的计算节点用 `which ssh` 和 `ssh -V` 检查 SSH 客户端。旧客户端可能不支持 SetEnv，联系工具管理员切换兼容版本。 |
+| 进度已到 100% 但怀疑失败 | tcsh 中紧接着执行 `echo $status`。0 表示上一条命令成功，中间执行其他命令会覆盖结果。 |
+
+## 附录：批量创建子系统仓
+
+仅供管理员首次部署或补建缺失仓时使用。先检查各项目是否存在并创建对应管理组。保存为独立文件 `~/create_dv_repos.csh`，将脚本中的示例账号替换为自己的账号。下面以只缺 `cpu`、`npu` 为例。清单仓与 common 按第 2.1 节单独处理。
+
+```tcsh
+#!/bin/tcsh
+
+# 从命令行接收已确认尚未创建的仓名，不传参数时不建仓
+if ( $#argv == 0 ) then
+    echo "Usage: tcsh ~/create_dv_repos.csh <subsystem> ..."
+    exit 1
+endif
+
+foreach p ( $argv:q )
+    switch ( "$p" )
+        case chip_top:
+        case mscp:
+        case cpu:
+        case npu:
+        case pcie:
+        case ls:
+        case eth:
+        case ufs:
+        case usb:
+        case ddr:
+        case smmu:
+        case mainbus:
+        case crg:
+            breaksw
+        default:
+            echo "Unknown subsystem: $p"
+            exit 1
+    endsw
+end
+
+foreach p ( $argv:q )
+    echo "Creating MISTY/dv/${p}, owner=MISTY-dv-${p}-admins"
+
+    ssh -p 29418 "jinliu01@szc-gerritas01.armchina.com" \
+      gerrit create-project \
+      --parent All-Projects \
+      --owner "MISTY-dv-${p}-admins" \
+      --branch master \
+      --empty-commit \
+      "MISTY/dv/${p}"
+
+    if ($status != 0) then
+        echo "Failed: MISTY/dv/${p}. Check the error before continuing."
+        exit 1
+    endif
+end
+```
+
+```tcsh
+tcsh ~/create_dv_repos.csh cpu npu
+```
+
+`${p}` 自动替换仓名和管理组名。脚本不会自动创建用户组；失败后检查错误，从剩余仓继续。
+
+**不要放入 .tcshrc，也不要通过 source 执行这个建仓脚本**，避免每次启动终端重复建仓，或脚本 exit 退出当前交互终端。
+
+## 参考资料
+
+- [repo 本地追加清单](https://gerrit.googlesource.com/git-repo/+/HEAD/docs/manifest-format.md#Local-Manifests) · [同步选项](https://gerrit.googlesource.com/git-repo/+/HEAD/man/repo-sync.1) · [列出项目](https://gerrit.googlesource.com/git-repo/+/HEAD/man/repo-list.1) · [导出清单](https://gerrit.googlesource.com/git-repo/+/HEAD/man/repo-manifest.1)
+- [Gerrit 建仓](https://gerrit-review.googlesource.com/Documentation/cmd-create-project.html) · [权限与继承](https://gerrit-review.googlesource.com/Documentation/access-control.html) · [commit-msg hook](https://gerrit-review.googlesource.com/Documentation/cmd-hook-commit-msg.html)
+- [OpenSSH 7.8 的 SetEnv 支持](https://www.openssh.org/txt/release-7.8)
