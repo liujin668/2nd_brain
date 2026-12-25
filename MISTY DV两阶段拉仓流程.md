@@ -105,7 +105,7 @@ git ls-remote ssh://jinliu01@szc-gerritas01.armchina.com:29418/MISTY/dv/manifest
 
 保留现有 DE 读取权限。代码仓送审使用 `refs/for/master`，不要照搬清单仓的直推权限。
 
-### 2.3 建立维护副本
+### 2.3 下载空维护副本并创建repo中仓的清单
 
 在 SoC 服务器的 tcsh 中执行以下命令。
 
@@ -175,7 +175,7 @@ cd dv-manifest
 
 尚未建好的 DV 项目先整条注释掉；至少保留一个已创建且有 master 的 DV 仓。
 
-### 2.4 检查并直接发布
+### 2.4 将完成的repo清单检查并直接发布
 
 在 DV manifest 维护副本执行：
 
