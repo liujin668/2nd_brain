@@ -40,11 +40,11 @@ aliases:
 
 `misty_two_stage` 是示例工作区名。设计版本由第一阶段选择的 `default.xml` 或 release 清单决定。DV 管理员只维护 `MISTY/dv/manifest` 中的 `dv.xml` 和 `sync_dv.py`，无需修改设计清单。
 
-| 要做的事 | 操作的仓 | 发布方式 |
-|---|---|---|
-| 选设计版本 | `MISTY/manifest` | 按设计指南选清单，DV 成员只读 |
-| 增加 DV 项目、更新同步脚本 | `MISTY/dv/manifest` | 有直推权限的 DV 管理员发布到 `refs/heads/master` |
-| 提交验证代码 | `MISTY/dv/common` 等代码仓 | 开发者推到 `refs/for/master` 送审，Submit 后合入 |
+| 要做的事            | 操作的仓                   | 发布方式                                  |
+| --------------- | ---------------------- | ------------------------------------- |
+| 选设计版本           | `MISTY/manifest`       | 按设计指南选清单，DV 成员只读                      |
+| 增加 DV 项目、更新同步脚本 | `MISTY/dv/manifest`    | 有直推权限的 DV 管理员发布到 `refs/heads/master`  |
+| 提交验证代码          | `MISTY/dv/common` 等代码仓 | 开发者推到 `refs/for/master` 送审，Submit 后合入 |
 
 ## 2. DV admin 一次性准备
 
@@ -64,7 +64,7 @@ aliases:
 ssh -p 29418 jinliu01@szc-gerritas01.armchina.com gerrit create-project --parent All-Projects --owner MISTY-dv-manifest-admins --branch master --empty-commit MISTY/dv/manifest
 ```
 
-以下命令创建 common 代码仓。其他仓替换组名和仓名。
+以下命令创建 common 代码仓。其他仓(chip_top、mscp、cpu、npu、pcie、ls、eth、ufs、usb、ddr、smmu、mainbus、crg)替换组名和仓名。
 
 ```tcsh
 ssh -p 29418 jinliu01@szc-gerritas01.armchina.com gerrit create-project --parent All-Projects --owner MISTY-dv-common-admins --branch master --empty-commit MISTY/dv/common
@@ -96,12 +96,12 @@ git ls-remote ssh://jinliu01@szc-gerritas01.armchina.com:29418/MISTY/dv/manifest
 
 **DV 代码仓**单独配置。以下以 `MISTY/dv/common` 为例，其他仓按实际组名替换。
 
-| 角色 | Gerrit 权限 |
-|---|---|
-| `MISTY-dv-common-admins` | 仓库 Owner |
-| 需要拉仓的 DV 团队 | Read，覆盖清单列出的所有 DV 代码仓 |
-| `MISTY-dv-common-devs` | 在 `refs/for/refs/heads/master` 授予上传评审的 Push |
-| 审核人和合入人 | 按团队规则配置 Code-Review、Submit 和 CI/Verified |
+| 角色                       | Gerrit 权限                                   |
+| ------------------------ | ------------------------------------------- |
+| `MISTY-dv-common-admins` | 仓库 Owner                                    |
+| 需要拉仓的 DV 团队              | Read，覆盖清单列出的所有 DV 代码仓                       |
+| `MISTY-dv-common-devs`   | 在 `refs/for/refs/heads/master` 授予上传评审的 Push |
+| 审核人和合入人                  | 按团队规则配置 Code-Review、Submit 和 CI/Verified    |
 
 保留现有 DE 读取权限。代码仓送审使用 `refs/for/master`，不要照搬清单仓的直推权限。
 
